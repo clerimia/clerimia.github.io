@@ -11,12 +11,14 @@ interface Props {
   section: ContentSection
   data: InferEntrySchema<'blog'>
   remarkPluginFrontmatter: Record<string, unknown>
+  comment?: boolean
 }
 
 const {
   data: { title, description, draft, heroImage, publishDate, updatedDate, tags, language },
   remarkPluginFrontmatter,
-  section
+  section,
+  comment = false
 } = Astro.props
 
 const dateTimeOptions: Intl.DateTimeFormatOptions = {
@@ -29,7 +31,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
     <div class='hero-image relative mb-6'>
       <Image
         alt={heroImage.alt || title}
-        class='cover-image relative z-10 h-auto w-full max-w-[65ch] rounded-2xl object-contain'
+        class='cover-image relative z-10 h-auto w-full max-w-[65ch] rounded-lg object-contain'
         fetchpriority='high'
         loading='eager'
         {...heroImage}
@@ -51,7 +53,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
           <div class='flex items-center gap-1'>
             <span> / </span>
             <span>
-              Update
+              更新于
               <FormattedDate
                 class='font-sans'
                 date={updatedDate}
@@ -96,6 +98,19 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
         </div>
       )
     }
+    {
+      comment && (
+        <a
+          class='article-comment-link inline-flex items-center gap-1 hover:text-primary'
+          href='#comments'
+          aria-label='跳转到文章评论区'
+          data-pagefind-ignore
+        >
+          <span data-comment-count>评论</span>
+          <span aria-hidden='true'>→</span>
+        </a>
+      )
+    }
   </div>
 
   <h1 class='mt-4 text-2xl font-medium sm:mt-6 sm:text-3xl'>
@@ -113,24 +128,30 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding-inline: var(--space-1);
+    min-height: 28px;
+    padding-inline: 2px;
     color: hsl(var(--muted-foreground));
     text-decoration: none;
   }
 
   .article-tags a:hover,
-  .article-tags a:focus-visible {
+  .article-tags a:focus-visible,
+  .article-comment-link:hover,
+  .article-comment-link:focus-visible {
     color: hsl(var(--primary));
   }
 
-  .article-description {
-    /* 38em 是文字行长，额外 18px 留给导语竖线与缩进。 */
-    max-width: calc(38em + 18px);
-    padding-inline-start: 16px;
-    border-inline-start: 2px solid hsl(var(--brand));
+  .article-comment-link {
     color: hsl(var(--muted-foreground));
+    text-decoration: none;
+  }
+
+  @media (max-width: 639px) {
+    .article-tags a {
+      min-width: 44px;
+      min-height: 44px;
+      padding-inline: var(--space-1);
+    }
   }
 
   .draft-status {

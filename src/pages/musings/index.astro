@@ -32,12 +32,12 @@ for (const entry of entries) {
 }
 ---
 
-<PageLayout {meta} back='/'>
+<PageLayout {meta}>
   <main class='site-page-main'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-4 text-3xl font-medium'>Musings</h1>
-      <p class='mb-6 text-muted-foreground'>{meta.description}</p>
-    </div>
+    <header id='content-header' class='page-header animate'>
+      <h1>Musings</h1>
+      <p class='page-header__desc'>{meta.description}</p>
+    </header>
     <div class='listing-layout'>
       <section id='content' class='animate min-w-0' aria-label='随笔列表'>
         {entries.length === 0 && <p class='text-muted-foreground'>还没有随笔。</p>}
@@ -49,7 +49,7 @@ for (const entry of entries) {
                 <span>{musings.length} 篇随笔</span>
                 <Separator className='flex-1' />
               </div>
-              <ul class='flex flex-col gap-3'>
+              <ul class='flex flex-col gap-4'>
                 {musings.map((post) => (
                   <PostPreview
                     {post}

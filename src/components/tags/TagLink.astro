@@ -14,7 +14,7 @@ const { href, class: className, ...attrs } = Astro.props
 <a class:list={['tag-pill group', className]} {href} data-astro-prefetch {...attrs}>
   <Badge
     variant='outline'
-    className='rounded-sm px-[9px] py-1 font-normal text-muted-foreground transition-colors group-hover:border-primary group-hover:text-primary group-focus-visible:border-primary group-focus-visible:text-primary group-active:text-primary-active'
+    className='rounded-full border-border/80 bg-muted/70 px-2.5 py-0.5 font-normal text-muted-foreground transition-colors dark:bg-background/45 group-hover:border-primary/40 group-hover:bg-accent group-hover:text-primary group-focus-visible:border-primary/40 group-focus-visible:bg-accent group-focus-visible:text-primary group-active:text-primary-active'
   >
     <slot />
   </Badge>
@@ -28,7 +28,7 @@ const { href, class: className, ...attrs } = Astro.props
     justify-content: center;
     min-width: var(--control-height);
     min-height: var(--control-height);
-    padding: 5px;
+    padding: 4px 3px;
     text-decoration: none;
   }
 </style>

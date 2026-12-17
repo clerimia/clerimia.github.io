@@ -1,34 +1,33 @@
 /* Shared feedback for header tools and profile social links. */
 .site-icon-button {
-  --icon-button-edge: hsl(var(--border));
   position: relative;
   color: hsl(var(--foreground));
-  transition: color 200ms ease, transform 200ms ease;
+  transition: color var(--motion-feedback) var(--motion-feedback-easing);
 }
 
 .site-icon-button::before {
   content: '';
   position: absolute;
-  inset: var(--icon-button-inset, 0px);
-  border: 1px solid var(--icon-button-edge);
+  inset: var(--icon-button-inset, 4px);
   border-radius: var(--icon-button-radius, var(--radius-control));
+  background: transparent;
   pointer-events: none;
-  transition: border-color 200ms ease;
+  z-index: -1;
+  transition: background-color var(--motion-feedback) var(--motion-feedback-easing);
 }
 
-.site-icon-button:hover {
-  --icon-button-edge: hsl(var(--primary));
+.site-icon-button:hover,
+.site-icon-button:focus-visible {
   color: hsl(var(--primary));
 }
 
-.site-icon-button:active {
-  --icon-button-edge: hsl(var(--primary-active));
-  color: hsl(var(--primary-active));
+.site-icon-button:hover::before,
+.site-icon-button:focus-visible::before {
+  background: hsl(var(--secondary));
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .site-icon-button:hover { transform: translateY(-3px); }
-  .site-icon-button:active { transform: none; }
+.site-icon-button:active {
+  color: hsl(var(--primary-active));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,9 +19,10 @@ const meta = {
 <PageLayout {meta} back='/blog'>
 
   <main class='site-page-main'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>Archives</h1>
-    </div>
+    <header id='content-header' class='page-header animate'>
+      <h1>Archives</h1>
+      <p class='page-header__desc'>按年份索引全部已发布文章，共 {allPosts.length} 篇。</p>
+    </header>
 
     {allPosts.length === 0 && <p>No posts yet.</p>}
 

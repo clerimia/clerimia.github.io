@@ -13,11 +13,11 @@ import avatar from '@/assets/avatar.png'
 import '@/styles/site/about.css'
 ---
 
-<PageLayout meta={{ title: 'About', description: '关于 clerimia。' }} back='/'>
+<PageLayout meta={{ title: 'About', description: '关于 clerimia。' }}>
   <main class='site-page-main reading-column about-page'>
     <header id='content-header' class='about-profile'>
       <div>
-        <h1>关于我</h1>
+        <h1>About</h1>
         <p>我是 clerimia，合肥工业大学计算机科学与技术专业在读。</p>
         <div class='about-profile__links'>
           <a
@@ -30,6 +30,17 @@ import '@/styles/site/about.css'
             rel='noopener noreferrer'
           >
             <Icon name='github' /> GitHub
+          </a>
+          <a
+            class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'no-underline')}
+            data-slot='button'
+            data-variant='outline'
+            data-size='sm'
+            href='https://x.com/clerimia04'
+            target='_blank'
+            rel='me noopener noreferrer'
+          >
+            <Icon name='x' /> @clerimia04
           </a>
           <a
             class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'no-underline')}

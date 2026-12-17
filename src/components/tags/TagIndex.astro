@@ -14,7 +14,10 @@ const title = `${sectionTitles[section]} · Tags`
 
 <PageLayout meta={{ title, description: `${sectionTitles[section]} 的全部标签。` }} back={`/${section}`}>
   <main class='site-page-main'>
-    <h1 class='mb-6 text-3xl font-medium'>{title}</h1>
+    <header id='content-header' class='page-header animate'>
+      <h1>{title}</h1>
+      <p class='page-header__desc'>{sectionTitles[section]} 的全部标签，共 {tags.length} 个。</p>
+    </header>
     {tags.length > 0 ? (
       <ul class='tag-index flex flex-wrap'>
         {tags.map(([tag, count]) => (

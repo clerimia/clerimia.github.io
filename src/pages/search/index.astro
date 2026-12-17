@@ -11,17 +11,15 @@ const meta = {
 
 <PageLayout {meta} back='/blog'>
   <main class='site-page-main'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>Search</h1>
-    </div>
+    <header id='content-header' class='page-header animate'>
+      <h1>Search</h1>
+      <p class='page-header__desc'>输入关键词，可以搜到文章标题、正文和代码块。</p>
+    </header>
 
     <div id='content' class='animate'>
       {
         integ.pagefind ? (
-          <>
-            <p>输入关键词，可以搜到文章标题、正文和代码块。</p>
-            <SiteSearch />
-          </>
+          <SiteSearch />
         ) : (
           <p>站内搜索未启用。</p>
         )

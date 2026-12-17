@@ -9,6 +9,8 @@
   grid-template-columns: minmax(0, 1fr) 112px;
   align-items: start;
   gap: 32px;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid hsl(var(--border));
 }
 
 .about-page h1 {
@@ -64,7 +66,8 @@
   width: 112px;
   height: 112px;
   object-fit: cover;
-  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
 }
 
 .about-portrait .about-avatar--dark {
@@ -80,7 +83,10 @@
   display: block;
 }
 
-.about-story,
+.about-story {
+  margin-top: 32px;
+}
+
 .about-story section + section,
 .about-activity,
 .about-site {

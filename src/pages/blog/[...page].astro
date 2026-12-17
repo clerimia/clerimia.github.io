@@ -49,11 +49,12 @@ const paginationProps = {
 }
 ---
 
-<PageLayout {meta} back='/'>
+<PageLayout {meta}>
   <main class='site-page-main'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>Blog</h1>
-    </div>
+    <header id='content-header' class='page-header animate'>
+      <h1>Blog</h1>
+      <p class='page-header__desc'>关于 AI Agent、工程实践与设计的长文。</p>
+    </header>
     {
       page.data.length === 0 ? (
         <p>还没有文章。</p>
@@ -69,7 +70,7 @@ const paginationProps = {
               <TextArrowLink class='blog-archive-link sm:-my-3' href='/archives'>按年份查看全部文章</TextArrowLink>
             </div>
             {/* posts */}
-            <ul class='flex flex-col gap-y-3 text-start'>
+            <ul class='flex flex-col gap-y-4 text-start'>
               {page.data.map((post) => (
                 <PostPreview {post} detailed />
               ))}

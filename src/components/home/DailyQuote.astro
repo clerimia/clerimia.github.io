@@ -24,7 +24,7 @@ const { server } = integ.quote
 // 接口不可用时的兜底：仍然保持「句子 / 出处」两段结构。
 const fallback = {
   text: '如果书像是寻宝一样被发现，书会比较高兴。',
-  from: '我想吃掉你的胰脏'
+  from: '《我想吃掉你的胰脏》'
 }
 ---
 
@@ -54,10 +54,17 @@ const fallback = {
         if (text && data.hitokoto) text.textContent = data.hitokoto
 
         if (source) {
-          // 作者与作品分开收，避免出现「作者《作品》」贴着书名号却没有间隔的情况。
-          const parts = [data.from_who, data.from].filter(Boolean)
+          // 作品统一用完整《书名号》包裹，避免缺少作者时只剩半边 `》`。
+          const author = data.from_who?.trim()
+          const work = data.from?.trim()
+          const workText = work
+            ? work.startsWith('《') && work.endsWith('》')
+              ? work
+              : `《${work}》`
+            : ''
+          const parts = [author, workText].filter(Boolean)
           if (parts.length) {
-            source.textContent = parts.join('《') + (data.from ? '》' : '')
+            source.textContent = parts.join(' ')
           }
         }
       })

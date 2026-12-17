@@ -28,7 +28,7 @@
 html {
   scrollbar-gutter: stable;
   background: hsl(var(--background));
-  font-family: Satoshi, 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: var(--font-family-sans);
 }
 
 body.site-body {
@@ -93,7 +93,7 @@ input:not([data-slot]):focus-visible,
   flex-direction: column;
   width: auto;
   min-height: 100dvh;
-  margin-top: 30px;
+  margin-top: 16px;
   margin-left: max(var(--page-gutter), env(safe-area-inset-left, 0px), calc((100% - var(--layout-wide)) / 2));
   margin-right: max(var(--page-gutter), env(safe-area-inset-right, 0px), calc((100% - var(--layout-wide)) / 2));
 }
@@ -161,11 +161,11 @@ input:not([data-slot]):focus-visible,
 }
 
 .site-content--inner {
-  margin-top: 18px;
-  padding: 34px 0 42px;
+  margin-top: 0;
+  padding: 16px 0 42px;
   /* Fully merged with the page: no outline, no fill — content sits on the sheet itself. */
   border: 0;
-  border-radius: 24px;
+  border-radius: 0;
   background: transparent;
 }
 
@@ -173,6 +173,35 @@ input:not([data-slot]):focus-visible,
 .site-page-main {
   min-width: 0;
   margin-top: var(--space-6);
+}
+
+.site-content--inner > .site-page-main:first-child {
+  margin-top: var(--space-3);
+}
+
+.page-header {
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.page-header__desc {
+  margin: var(--space-2) 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: var(--font-ui);
+  line-height: 1.65;
+}
+
+.article-description {
+  /* 38em 是文字行长，额外 18px 留给导语竖线与缩进。 */
+  max-width: calc(38em + 18px);
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid hsl(var(--brand));
+  color: hsl(var(--muted-foreground));
 }
 
 .site-content--inner #content-header h1,
@@ -328,10 +357,24 @@ html.terminal-modal-open {
   /* 终端要有自己的画布，不做 paper 卡片 */
   background: var(--term-canvas);
   border: 1px solid var(--term-edge);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-dialog);
   box-shadow:
-    0 1px 0 0 hsl(var(--background) / 0.4) inset,
-    0 24px 60px -24px hsl(140 40% 8% / 0.55);
+    0 0 0 0.5px hsl(var(--foreground) / 0.1),
+    0 24px 64px -16px hsl(0 0% 0% / 0.28);
+  transition:
+    width var(--motion-overlay) var(--motion-overlay-easing),
+    height var(--motion-overlay) var(--motion-overlay-easing);
+}
+
+.dark .terminal-dialog {
+  box-shadow:
+    0 0 0 0.5px hsl(0 0% 100% / 0.08),
+    0 28px 72px -12px hsl(0 0% 0% / 0.68);
+}
+
+.terminal-dialog--expanded {
+  width: min(960px, calc(100% - 32px));
+  height: min(700px, calc(100dvh - 32px));
 }
 
 /* 未打开时必须真正隐藏：author 的 display 会覆盖 UA 的 dialog:not([open])。 */
@@ -362,19 +405,27 @@ html.terminal-modal-open {
   padding: 0 14px;
   border-bottom: 1px solid var(--term-chrome-edge);
   background: var(--term-chrome);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.65);
   color: var(--term-foreground);
-  font: 12px/1 ui-monospace, Consolas, monospace;
+  font: 12px/1 var(--font-family-mono);
   user-select: none;
+}
+
+.dark .dialog-header {
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.05);
 }
 
 .dialog-lights {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   align-items: center;
   z-index: 1;
 }
 
 .dialog-light {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
   width: 12px;
   height: 12px;
   padding: 0;
@@ -385,28 +436,58 @@ html.terminal-modal-open {
     transform var(--motion-feedback) var(--motion-feedback-easing),
     filter var(--motion-feedback) var(--motion-feedback-easing);
 }
+
+.dialog-light:not([disabled])::after {
+  content: '';
+  position: absolute;
+  inset: -10px -3px;
+}
+
+@media (pointer: coarse) {
+  .dialog-light:not([disabled])::after {
+    inset: -14px -3px;
+  }
+}
+
+.dialog-light svg {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.dialog-lights:hover .dialog-light svg,
+.dialog-light:focus-visible svg {
+  opacity: 0.85;
+}
+
+.dialog-lights:hover .dialog-light[disabled] svg {
+  opacity: 0.55;
+}
+
 /* 圆点沿用 macOS 系统色，属于外来窗口语言，不参与本站语义色板：
    它不表达成功、错误或身份，所以不映射到主题令牌。 */
 .dialog-light--r {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: transparent;
-}
-.dialog-light--r::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
   background: #ff5f57;
+  color: #5b0500;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.16);
 }
-.dialog-light--y { background: #febc2e; }
-.dialog-light--g { background: #28c840; }
+.dialog-light--y {
+  background: #febc2e;
+  color: #7a4400;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+.dialog-light--g {
+  background: #28c840;
+  color: #00550d;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
 
-.dialog-light:hover:not([disabled]) { filter: brightness(1.12); }
-.dialog-light:active:not([disabled]) { transform: scale(0.92); }
-.dialog-light[disabled] { cursor: default; opacity: 0.55; }
+.dialog-light:hover:not([disabled]) { filter: brightness(1.06); }
+.dialog-light:active:not([disabled]) { transform: scale(0.92); filter: brightness(0.94); }
+.dialog-light[disabled] { cursor: default; opacity: 1; }
+.dialog-light:focus-visible { outline-offset: 2px; }
 
 .dialog-title {
   position: absolute;
@@ -417,21 +498,24 @@ html.terminal-modal-open {
 }
 .dialog-title h2 {
   margin: 0;
+  color: var(--term-muted);
+  font-family: var(--font-family-mono);
   font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .dialog-hint {
   margin-left: auto;
-  color: var(--term-foreground);
+  color: var(--term-muted);
   font-size: 11px;
-  opacity: 0.75;
 }
 .dialog-hint kbd {
   padding: 2px 6px;
-  border: 1px solid color-mix(in srgb, var(--term-foreground) 35%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--term-foreground) 10%, transparent);
+  border: 1px solid var(--term-chrome-edge);
+  border-radius: 5px;
+  background: var(--term-canvas);
+  color: var(--term-muted);
   font: inherit;
 }
 
@@ -459,24 +543,25 @@ html.terminal-modal-open {
 
 @media (max-width: 880px) {
   .site-shell {
-    margin-top: 16px;
+    margin-top: 12px;
   }
 
   .site-content--inner {
-    padding: 30px 0 36px;
+    padding: 14px 0 36px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-shell {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 680px) {
-  .site-shell {
-    margin-top: 10px;
-  }
-
   .site-content--inner {
-    margin-top: 15px;
+    margin-top: 0;
     /* 页面两侧由外层 shell 提供 20px。 */
-    padding: 24px 0 30px;
-    border-radius: var(--radius-panel);
+    padding: 12px 0 30px;
   }
 
   .site-content--inner #content-header h1,

@@ -58,6 +58,23 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
       {/* Content header */}
       <div id='content-header' class='animate'>
         <slot name='header' />
+        {
+          hasSidebar && (
+            <Button
+              variant='outline'
+              size='sm'
+              className='article-directory-inline mt-4'
+              data-sidebar-trigger
+              type='button'
+              aria-controls='sidebar'
+              aria-expanded='false'
+              data-pagefind-ignore
+            >
+              <Icon name='list' />
+              目录
+            </Button>
+          )
+        }
       </div>
 
       {/* Content */}
@@ -199,7 +216,9 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
   const backToTop = actionButtons?.querySelector<HTMLElement>('scroll-button')
   if (actionButtons && backToTop && sidebarButton) {
     const syncBackToTopAvailability = () => {
-      backToTop.inert = !sidebarButton.hidden && !actionButtons.classList.contains('show')
+      const hidden = !actionButtons.classList.contains('show')
+      backToTop.inert = !sidebarButton.hidden && hidden
+      sidebarButton.inert = !sidebarButton.hidden && hidden
     }
     syncBackToTopAvailability()
     const actionObserver = new MutationObserver(syncBackToTopAvailability)
@@ -212,6 +231,10 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
     min-width: 0;
   }
 
+  .article-directory-inline[hidden] {
+    display: none;
+  }
+
   .article-directory-fab {
     display: inline-grid;
     place-items: center;
@@ -221,7 +244,9 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
     padding: 0;
     border: 1px solid hsl(var(--border));
     border-radius: 50%;
-    background: hsl(var(--card));
+    background: hsl(var(--card) / 0.94);
+    box-shadow: var(--elevation-sm);
+    backdrop-filter: blur(8px);
     color: hsl(var(--muted-foreground));
     cursor: pointer;
     transition:
@@ -247,7 +272,11 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
     gap: var(--space-2) !important;
     inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
     bottom: max(20px, env(safe-area-inset-bottom, 0px));
-    transform: none !important;
+  }
+
+  :global(#action-buttons:has(#sidebar-btn:not([hidden])):not(.show)) {
+    opacity: 0;
+    pointer-events: none;
   }
 
   :global(#action-buttons:has(#sidebar-btn:not([hidden])) scroll-button) {
@@ -344,6 +373,7 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
       .article-layout--with-sidebar {
         display: grid;
         grid-template-columns: minmax(0, var(--layout-reading)) var(--layout-aside);
+        justify-content: space-between;
         align-items: start;
         gap: var(--space-8);
       }
@@ -381,6 +411,7 @@ const { meta, back = '/', hasSidebar = false, searchIndex = true, ...props } = A
       .article-bottom:has(.article-bottom__aside:not(:empty)) {
         display: grid;
         grid-template-columns: minmax(0, var(--layout-reading)) var(--layout-aside);
+        justify-content: space-between;
         gap: var(--space-8);
       }
     }

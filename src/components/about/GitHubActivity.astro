@@ -137,22 +137,22 @@ const profileUrl = `https://github.com/${username}`
 <style is:global>
   .github-activity {
     --activity-0: hsl(var(--secondary));
-    --activity-1: #dce9b9;
-    --activity-2: #bad67f;
-    --activity-3: #87a956;
-    --activity-4: #526d34;
+    --activity-1: hsl(var(--primitive-green-100));
+    --activity-2: hsl(var(--primitive-green-300));
+    --activity-3: hsl(var(--primitive-green-500));
+    --activity-4: hsl(var(--primitive-green-700));
     padding: 1.25rem;
     border: 1px solid hsl(var(--border));
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     background: hsl(var(--card));
     font-size: 0.75rem;
   }
   .dark .github-activity {
-    --activity-0: hsl(var(--muted));
-    --activity-1: #37472c;
-    --activity-2: #536c3c;
-    --activity-3: #86a75a;
-    --activity-4: #c5df96;
+    --activity-0: hsl(var(--background));
+    --activity-1: hsl(var(--primitive-green-850));
+    --activity-2: hsl(var(--primitive-green-700));
+    --activity-3: hsl(var(--primitive-green-500));
+    --activity-4: hsl(var(--primitive-green-300));
   }
   .github-activity .activity-header,
   .github-activity .activity-footer {

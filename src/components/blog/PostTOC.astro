@@ -106,14 +106,6 @@ const label = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : text)
 </script>
 
 <style>
-  toc-heading {
-    --toc-hover-color: #2b4e38;
-  }
-
-  :global(.dark) toc-heading {
-    --toc-hover-color: #f5c4d0;
-  }
-
   toc-heading :global(.toc-item) {
     display: flow-root;
     transition: color var(--motion-feedback) var(--motion-feedback-easing);
@@ -131,7 +123,7 @@ const label = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : text)
   @media (hover: hover) {
     toc-heading :global(.toc-item:hover),
     toc-heading :global(.toc-item.highlight:hover) {
-      color: var(--toc-hover-color);
+      color: hsl(var(--primary-hover));
     }
   }
 

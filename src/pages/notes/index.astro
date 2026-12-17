@@ -1,8 +1,6 @@
 ---
-import { cn } from '@/lib/ui'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import TagSidebar from '@/components/tags/TagSidebar.astro'
-import { integ } from '@/site-config'
 
 import NotesContents from './_NotesContents.astro'
 
@@ -12,15 +10,16 @@ const meta = {
 }
 ---
 
-<PageLayout {meta} back='/'>
+<PageLayout {meta}>
   <main class='site-page-main'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>Notes</h1>
-    </div>
+    <header id='content-header' class='page-header animate'>
+      <h1>Notes</h1>
+      <p class='page-header__desc'>{meta.description}</p>
+    </header>
 
     <div class='listing-layout'>
-      <div id='content' class={cn('animate min-w-0 max-w-none', integ.typography.class)}>
-        <NotesContents title={false} />
+      <div id='content' class='animate min-w-0'>
+        <NotesContents title={false} variant='cards' />
       </div>
       <TagSidebar section='notes' />
     </div>

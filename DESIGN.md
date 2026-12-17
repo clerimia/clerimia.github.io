@@ -4,7 +4,7 @@ name: clerimia
 description: '安静，但有自己的声音。整体安静，局部鲜活。'
 colors:
   # shadcn/ui theme tokens
-  background: '#fafafa'
+  background: '#f7f7f7'
   foreground: '#263b2e'
   card: '#ffffff'
   card-foreground: '#263b2e'
@@ -20,7 +20,7 @@ colors:
   accent-foreground: '#263b2e'
   destructive: '#ab2e2e'
   destructive-foreground: '#ffffff'
-  border: '#878787'
+  border: '#e3e3e3'
   input: '#878787'
   ring: '#315a40'
   chart-1: '#3f7050'
@@ -34,7 +34,7 @@ colors:
   sidebar-primary-foreground: '#ffffff'
   sidebar-accent: '#eeeeee'
   sidebar-accent-foreground: '#263b2e'
-  sidebar-border: '#878787'
+  sidebar-border: '#e3e3e3'
   sidebar-ring: '#315a40'
   # site extensions
   brand: '#3f7050'
@@ -49,10 +49,10 @@ colors:
   status-error: '#ab2e2e'
   status-error-surface: '#fbefee'
   term-canvas: '#ffffff'
-  term-edge: '#878787'
+  term-edge: '#e3e3e3'
   term-muted: '#48604e'
-  term-chrome: '#ffffff'
-  term-chrome-edge: '#878787'
+  term-chrome: '#f5f5f5'
+  term-chrome-edge: '#e3e3e3'
   term-foreground: '#263b2e'
 colorsDark:
   # shadcn/ui theme tokens
@@ -72,7 +72,7 @@ colorsDark:
   accent-foreground: '#eeeeee'
   destructive: '#ff857e'
   destructive-foreground: '#2b1920'
-  border: '#66786c'
+  border: '#3a463d'
   input: '#66786c'
   ring: '#a9d8b4'
   chart-1: '#a9d8b4'
@@ -86,7 +86,7 @@ colorsDark:
   sidebar-primary-foreground: '#2b1920'
   sidebar-accent: '#334638'
   sidebar-accent-foreground: '#eeeeee'
-  sidebar-border: '#66786c'
+  sidebar-border: '#3a463d'
   sidebar-ring: '#a9d8b4'
   # site extensions
   brand: '#a9d8b4'
@@ -191,7 +191,7 @@ layout:
 
 这里是一个承载文章、项目与持续变化的思考的个人博客。「一边创作，一边成为自己」既是创作理念，也是设计的起点：界面让内容被看见，也在合适的细节里留下个人的声音。
 
-本文借鉴 [Vercel 设计文档](https://fchangjun.github.io/awesome-design-md-cn/design-md/vercel/DESIGN.md) 的组织方式，描述本站的设计意图和日常判断。本文同时承担设计规范的角色：色彩、排版、尺度与组件规则都写在下面，色值表由 `src/styles/tokens.css` 生成；[AGENTS.md](AGENTS.md) 是项目工作入口。设计灵感来源于 [Notion「个人博客网站前端 UI/UX 设计」](https://app.notion.com/p/40540f8bc1e6804ab903fa51c4225aae)（整理于 2026-10-26）。令牌与组件的画板在 `pencil-shadcn.pen` 中，语义契约遵循 [shadcn/ui Theming](https://ui.shadcn.com/docs/theming#base-colors) 的 surface / foreground 配对与半径派生规则。
+本文借鉴 [Vercel 设计文档](https://fchangjun.github.io/awesome-design-md-cn/design-md/vercel/DESIGN.md) 的组织方式，描述本站的设计意图和日常判断。本文同时承担设计规范的角色：色彩、排版、尺度与组件规则都写在下面，色值表由 `src/styles/tokens.css` 生成；[AGENTS.md](AGENTS.md) 是项目工作入口。设计灵感来源于 [Notion「个人博客网站前端 UI/UX 设计」](https://app.notion.com/p/40540f8bc1e6804ab903fa51c4225aae)（整理于 2026-10-26）。浏览器令牌与组件画板在 `/design` 中，语义契约遵循 [shadcn/ui Theming](https://ui.shadcn.com/docs/theming#base-colors) 的 surface / foreground 配对与半径派生规则。
 
 ## 1. 视觉主题与氛围
 
@@ -231,7 +231,7 @@ layout:
 
 | 语义令牌 | 日间 | 夜间 | 用途 |
 | --- | --- | --- | --- |
-| `--background` | `#fafafa` | `#191d1c` | 页面画布 |
+| `--background` | `#f7f7f7` | `#191d1c` | 页面画布 |
 | `--foreground` | `#263b2e` | `#eeeeee` | 正文与标题 |
 | `--card` | `#ffffff` | `#262d29` | 面板与浮层表面 |
 | `--primary` | `#3f7050` | `#df9aae` | 主要行动与链接 |
@@ -240,7 +240,7 @@ layout:
 | `--ring` | `#315a40` | `#a9d8b4` | 键盘焦点 |
 | `--brand` | `#3f7050` | `#a9d8b4` | 跨主题绿色身份 |
 
-文字与必要的控件边界应按实际表面验证对比度，普通文字以 4.5:1、大号文字与必要控件边界以 3:1 为目标。日间 `--border` 对画布约 3.4:1；夜间 `--border` 对卡片约 3.0:1。信息提示配色和分类数据色已定义，真实组件与图表中的使用仍需验证。
+文字与必要的控件边界应按实际表面验证对比度，普通文字以 4.5:1、大号文字与必要控件边界以 3:1 为目标。`--input` 承担必要表单/控件边界（日间对画布约 3.4:1，夜间对卡片约 3.0:1），`--border` 承担轻量的结构分隔与卡片边界。信息提示配色和分类数据色已定义，真实组件与图表中的使用仍需验证。
 
 ### 原语色板
 
@@ -249,7 +249,7 @@ layout:
 | 色系 | 原语令牌 | 色值 |
 | --- | --- | --- |
 | neutral | `--primitive-neutral-0` | `#ffffff` |
-| neutral | `--primitive-neutral-50` | `#fafafa` |
+| neutral | `--primitive-neutral-50` | `#f7f7f7` |
 | neutral | `--primitive-neutral-100` | `#f5f5f5` |
 | neutral | `--primitive-neutral-200` | `#eeeeee` |
 | neutral | `--primitive-neutral-250` | `#f0f0f0` |
@@ -353,7 +353,7 @@ layout:
 
 | 语义令牌 | 日间 | 夜间 | 用途 |
 | --- | --- | --- | --- |
-| `--background` | `#fafafa` | `#191d1c` | 页面画布 |
+| `--background` | `#f7f7f7` | `#191d1c` | 页面画布 |
 | `--foreground` | `#263b2e` | `#eeeeee` | 正文与标题 |
 | `--card` | `#ffffff` | `#262d29` | 面板与浮层表面 |
 | `--card-foreground` | `#263b2e` | `#eeeeee` | 面板与浮层上的正文 |
@@ -371,7 +371,7 @@ layout:
 | `--accent-foreground` | `#263b2e` | `#eeeeee` | 行动弱表面上的正文 |
 | `--destructive` | `#ab2e2e` | `#ff857e` | 破坏性操作背景（错误角色别名） |
 | `--destructive-foreground` | `#ffffff` | `#2b1920` | 破坏性操作文字 |
-| `--border` | `#878787` | `#66786c` | 分隔与默认边框 |
+| `--border` | `#e3e3e3` | `#3a463d` | 轻量结构分隔与卡片边界 |
 | `--input` | `#878787` | `#66786c` | 输入控件边框 |
 | `--ring` | `#315a40` | `#a9d8b4` | 键盘焦点 |
 | `--chart-1` | `#3f7050` | `#a9d8b4` | 无序分类数据系列 1 |
@@ -385,7 +385,7 @@ layout:
 | `--sidebar-primary-foreground` | `#ffffff` | `#2b1920` | 侧栏主要行动文字 |
 | `--sidebar-accent` | `#eeeeee` | `#334638` | 侧栏选中表面 |
 | `--sidebar-accent-foreground` | `#263b2e` | `#eeeeee` | 侧栏选中文字 |
-| `--sidebar-border` | `#878787` | `#66786c` | 侧栏边线 |
+| `--sidebar-border` | `#e3e3e3` | `#3a463d` | 侧栏边线 |
 | `--sidebar-ring` | `#315a40` | `#a9d8b4` | 侧栏焦点 |
 | `--brand` | `#3f7050` | `#a9d8b4` | 跨主题绿色身份 |
 | `--status-info` | `#285e86` | `#9fcbed` | 信息状态文字与图标 |
@@ -397,10 +397,10 @@ layout:
 | `--status-error` | `#ab2e2e` | `#ff857e` | 错误状态文字与图标 |
 | `--status-error-surface` | `#fbefee` | `#3d2929` | 错误状态弱表面 |
 | `--term-canvas` | `#ffffff` | `#1e2721` | 终端画布 |
-| `--term-edge` | `#878787` | `#3a463d` | 终端边线 |
+| `--term-edge` | `#e3e3e3` | `#3a463d` | 终端边线 |
 | `--term-muted` | `#48604e` | `#ababab` | 终端辅助文字 |
-| `--term-chrome` | `#ffffff` | `#25342a` | 终端标题栏 |
-| `--term-chrome-edge` | `#878787` | `#435d49` | 终端标题栏边线 |
+| `--term-chrome` | `#f5f5f5` | `#25342a` | 终端标题栏 |
+| `--term-chrome-edge` | `#e3e3e3` | `#435d49` | 终端标题栏边线 |
 | `--term-foreground` | `#263b2e` | `#a9d8b4` | 终端标题栏文字 |
 
 每个表面令牌都有对应的 `-foreground`。状态文字使用 `--status-*`，弱表面使用 `--status-*-surface`。两套主题的弱表面保持三级阶梯：`--muted`（弱化内容）< `--secondary`（选择与命中）< `--accent`（行动悬停）；日间为 `#f5f5f5 < #eeeeee < #d0e7d5`，夜间为 `#262d29 < #334638 < #38232a`。圆角以 `--radius: 8px` 为基准，按 shadcn/ui 的 `0.6 / 0.8 / 1 / 1.4 / 1.8 / 2.2 / 2.6` 派生为 `4.8 / 6.4 / 8 / 11.2 / 14.4 / 17.6 / 20.8px`。组件优先使用语义工具类，避免直接写色值。
@@ -445,13 +445,13 @@ layout:
 
 ### 链接、按钮与导航
 
-链接负责前往目的地，按钮负责执行操作或打开浮层，开关表达状态。正文链接保留下划线；次级跳转复用 `TextArrowLink`，默认使用辅助文字色，交互时转为行动色。导航当前项通过 `aria-current` 和可辨识的视觉状态表达。返回入口复用 `Button` 的次级表面，不另写链接外壳。
+链接负责前往目的地，按钮负责执行操作或打开浮层，开关表达状态。正文链接保留下划线；次级跳转复用 `TextArrowLink`，默认使用辅助文字色，交互时转为行动色。导航当前项通过 `aria-current` 和可辨识的视觉状态表达。顶栏与首页工具图标默认无硬边框，悬停与聚焦时呈现柔和表面；一级导航页面（Blog、Notes、Musings、Links、About）不设返回入口，仅在二级详情与功能页保留轻量的 `ghost` 返回入口，与页面左基线齐平。
 
 主要行动应清楚，次要行动降低权重。同一页面中同一层级的相同动作采用一致表达。触屏不依赖悬停，键盘焦点立即可见，触屏目标优先至少 `44 × 44px`；桌面密集导航可按控件高度收紧到 `36px`。
 
 ### 文章列表与内容
 
-详细文章列表使用单列卡片：默认透出画布，以细边线和圆角建立边界；文章链接悬停或键盘聚焦时使用行动弱表面，标签保持独立操作。归档使用紧凑行，不将每一项都做成卡片。正文的标题、引用、代码、图片说明与目录应支持阅读主线。行内代码留在文本流中，使用弱表面和等宽字体区分，不用硬边线撑高行距。
+详细文章列表使用单列卡片：以 `--card` 微抬表面与轻量 `--border` 细边线、圆角建立温和边界；文章链接悬停或键盘聚焦时呈现行动弱表面与柔和边框反馈，标签保持独立胶囊操作。归档使用紧凑行，不将每一项都做成卡片。正文的标题、引用、代码、图片说明与目录应支持阅读主线。行内代码留在文本流中，使用弱表面和等宽字体区分，不用硬边线撑高行距。
 
 文章导语使用 Lead 角色，行长约 `38em`（18px 时约 684px），左侧以 `2px` 身份绿竖线标记、文字缩进 `16px`，与标题保持 `20px` 间距；窄屏随阅读列收缩。它服务于标题之后的简短说明，不替代正文行长，也不与正文争夺同一行宽。
 
@@ -486,7 +486,7 @@ layout:
 
 ## 5. 布局与空间
 
-页面以阅读路径而非填满屏幕为目标。首页先介绍作者，再引导探索文章与作品；文章页优先保证正文行长。页头、返回入口和内容共享左基线，阅读列限宽后仍靠左。
+页面以阅读路径而非填满屏幕为目标。首页先介绍作者与创作理念，同时在桌面首屏底部自然露出最新文章，引导向下阅读；文章页优先保证正文行长。页头、返回入口和内容共享左基线，所有主导航与栏目页面标题统一使用英文（Blog、Notes、Musings、Links、About、Archives、Search、Terms）。阅读列限宽后仍靠左；文章与目录在宽屏并列时，`760px` 阅读列靠左、`224px` 目录靠右对齐 `1080px` 页框（`justify-content: space-between`）。
 
 | 尺度 | 设计值 | 作用 |
 | --- | --- | --- |
@@ -539,7 +539,7 @@ layout:
 - 用绿色连接身份，用主题行动色回应操作，让状态和焦点各司其职。
 - 优先复用现有令牌与官方 shadcn/ui 组件；需要新组件时先用 `npx shadcn@latest add`，只改变体与 token 对接，不为一次性需求手写外壳。
 - 使用语义工具类（如 `bg-muted`、`text-primary-foreground`、`text-status-error`），不要写十六进制色值。
-- 修改颜色时先改原语，再改语义映射，最后运行 `node scripts/sync-color-docs.mjs` 更新文档与 `pencil-shadcn.pen` 的 Brand 主题。
+- 修改颜色时先改原语，再改语义映射，最后运行 `node scripts/sync-color-docs.mjs` 更新文档。
 - 新原语根节点带 `data-slot`，让旧站点元素级样式与新组件隔离；不要用 `!important` 压过旧样式。
 - 表单用 `FieldGroup + Field`，输入框内按钮用 `InputGroup`，提示用 `Alert`，加载用 `Skeleton`；先查官方组件再考虑自绘。
 - 在两套主题、真实内容与不同宽度下检查阅读、焦点和状态；新增或修改基础原语时同时检查 `/design`。
@@ -561,28 +561,14 @@ layout:
 
 ## 10. 给设计与编码代理的使用指南
 
-开始修改界面前，先读本文和 [AGENTS.md](AGENTS.md)。先查找现有 token、组件和同类交互；如需调整具体色值、尺度或组件规则，同步更新对应章节，并在 `pencil-shadcn.pen` 中更新令牌画板，标明提案、实现和验证状态。
+开始修改界面前，先读本文和 [AGENTS.md](AGENTS.md)。先查找现有 token、组件和同类交互；如需调整具体色值、尺度或组件规则，同步更新对应章节，标明提案、实现和验证状态。
 
 可以这样描述任务：
 
 - **新增内容入口**：「使用现有次级跳转语言，让入口在日夜主题和键盘操作下清楚可辨；内容仍是视觉中心。」
 - **设计反馈**：「明确这是信息、成功、警告还是错误；使用相应状态令牌，并提供文字或图标，验证实际表面上的对比度。」
-- **新增基础控件**：「先在 `pencil-shadcn.pen` 的 Brand=Clerimia 主题里画状态，再在 `src/components/ui/` 实现 CVA 变体；根节点带 `data-slot`，只用语义工具类。」
+- **新增基础控件**：「先确认 `/design` 与 `tokens.css` 中的语义角色，再在 `src/components/ui/` 实现 CVA 变体；根节点带 `data-slot`，只用语义工具类。」
 - **新增图表**：「先确定数据关系与类别映射，再选择语义数据色；直接标注数值，并提供颜色以外的区分方式和等价文本。」
 - **调整页面**：「沿用页框和返回入口的共同基线，检查宽屏与手机阅读列、焦点、溢出及两套主题；同时打开 `/design` 检查基础原语。」
 
 这些示例用于传达设计意图；具体数值、现有实现和待验证事项仍以设计系统文字规范及代码为准。
-
-## 11. Pencil 令牌基石
-
-`pencil-shadcn.pen` 现在同时是 shadcn/ui 组件参考与本站的设计系统画板。画板以 `Brand: Clerimia` 为当前工作主题，保留 `Mode` 与 `Neutral / Default` 轴：当主题设为 `{ Mode: Light | Dark, Brand: Clerimia }` 时，`--background`、`--foreground`、`--primary`、`--border` 等令牌使用本站的苔绿/酒红映射；shadcn 组件因此可以直接在 Brand 主题下预览。原组件的其它 Base/Accent 变体不参与本次令牌画板。[shadcn/ui Theming](https://ui.shadcn.com/docs/theming#base-colors)
-
-| 项目 | Pencil 实现 | 与网页的关系 |
-| --- | --- | --- |
-| 原语 | `--clerimia-neutral-* / green-* / wine-* / blue-* / amber-* / red-* / violet-* / rose-*` | 对应 `tokens.css` 的 `--primitive-*`，色值一致 |
-| 语义 | `--background / foreground / card / popover / primary / secondary / muted / accent / destructive / border / input / ring / sidebar-*` | shadcn/ui 命名；Brand 主题提供 Light/Dark 两套值 |
-| 扩展 | `--brand / primary-hover / primary-active / status-* / chart-* / term-*` | 对应 `tokens.css` 的站点扩展 |
-| 尺度 | `--clerimia-radius-*`、`--clerimia-space-*`、`--clerimia-control-*`、`--clerimia-font-*` | 与网页的 8px 基准、4px 基线和 32/36/40/44px 控件高度一致 |
-| 画板 | `clerimia: token foundation`（Light）与其深色副本（Dark） | 含原语、语义、排版、圆角/间距、基础组件与使用约定六段 |
-
-画板使用 Inter 作为预览字体（Pencil 不提供自托管的 Satoshi）；网页仍使用 Satoshi / Microsoft YaHei。画板中的组件示例用于检查令牌组合与对比度，不替代真实组件的行为验证；网页实现见 `/design` 与 `src/components/ui/`。Pencil 画板已检查布局、裁剪与两套主题；浏览器端的键盘、触屏与真实设备验证仍待完成。

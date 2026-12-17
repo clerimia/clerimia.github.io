@@ -3,9 +3,6 @@
 // Modified for local imports and site-only APIs.
 import type { CollectionEntry, CollectionKey } from 'astro:content'
 import { cn } from '@/lib/ui'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-
-import { buttonVariants } from '@/components/ui/button'
 
 type Props = {
   id: string
@@ -13,58 +10,170 @@ type Props = {
   class?: string
 }
 
-// Get the requested entry
 const { id, collections, class: className } = Astro.props
 const path = Astro.url.pathname.split('/').slice(0, 2).join('/')
 
-// Get the next and prev entries (modulo to wrap index)
 const index = collections.findIndex((x) => x.id === id)
 const prev = collections[index - 1]
 const next = collections[index + 1]
 ---
 
-<div class={cn('flex max-sm:flex-col sm:justify-between gap-2', className)}>
-  <span class='min-w-0'>
-    {
-      prev && (
+{
+  (prev || next) && (
+    <nav class={cn('article-nav', className)} aria-label='相邻文章'>
+      {prev && (
         <a
-          class={cn(
-            buttonVariants({ variant: 'ghost' }),
-            'group h-auto max-w-full justify-start py-2 max-sm:max-w-[80%]'
-          )}
-          data-slot='button'
-          data-variant='ghost'
+          class='article-nav__card article-nav__card--prev'
           href={`${path}/${prev.id}`}
+          data-astro-prefetch
         >
-          <ChevronLeft
-            aria-hidden='true'
-            className='text-muted-foreground transition-colors group-hover:text-primary'
-          />
-          <span class='truncate font-medium'>{prev.data.title}</span>
+          <span class='article-nav__label'>
+            <span class='article-nav__arrow' aria-hidden='true'>←</span>
+            <span>上一篇</span>
+          </span>
+          <span class='article-nav__title'>{prev.data.title}</span>
         </a>
-      )
-    }
-  </span>
+      )}
 
-  <span class='min-w-0 max-sm:self-end'>
-    {
-      next && (
+      {next && (
         <a
-          class={cn(
-            buttonVariants({ variant: 'ghost' }),
-            'group h-auto max-w-full justify-end py-2 text-right max-sm:max-w-[80%]'
-          )}
-          data-slot='button'
-          data-variant='ghost'
+          class='article-nav__card article-nav__card--next'
           href={`${path}/${next.id}`}
+          data-astro-prefetch
         >
-          <span class='truncate font-medium'>{next.data.title}</span>
-          <ChevronRight
-            aria-hidden='true'
-            className='text-muted-foreground transition-colors group-hover:text-primary'
-          />
+          <span class='article-nav__label'>
+            <span>下一篇</span>
+            <span class='article-nav__arrow' aria-hidden='true'>→</span>
+          </span>
+          <span class='article-nav__title'>{next.data.title}</span>
         </a>
-      )
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .article-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .article-nav__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-panel);
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    text-decoration: none;
+    transition:
+      background-color var(--motion-feedback) var(--motion-feedback-easing),
+      border-color var(--motion-feedback) var(--motion-feedback-easing),
+      color var(--motion-feedback) var(--motion-feedback-easing);
+  }
+
+  .article-nav__card--prev {
+    grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .article-nav__card--next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .article-nav__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: hsl(var(--muted-foreground));
+    font-size: var(--font-meta);
+    line-height: 1.5;
+  }
+
+  .article-nav__arrow {
+    display: inline-block;
+    transition:
+      transform var(--motion-feedback) var(--motion-feedback-easing),
+      color var(--motion-feedback) var(--motion-feedback-easing);
+  }
+
+  .article-nav__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: hsl(var(--foreground));
+    font-size: var(--font-ui);
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: color var(--motion-feedback) var(--motion-feedback-easing);
+  }
+
+  @media (hover: hover) {
+    .article-nav__card:hover {
+      border-color: hsl(var(--primary) / 0.45);
+      background: color-mix(in srgb, hsl(var(--accent)) 28%, hsl(var(--card)));
     }
-  </span>
-</div>
+    .article-nav__card:hover .article-nav__title,
+    .article-nav__card:hover .article-nav__arrow {
+      color: hsl(var(--primary));
+    }
+    .article-nav__card--prev:hover .article-nav__arrow {
+      transform: translateX(-3px);
+    }
+    .article-nav__card--next:hover .article-nav__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .article-nav__card:focus-visible {
+    border-color: hsl(var(--primary) / 0.45);
+    background: color-mix(in srgb, hsl(var(--accent)) 28%, hsl(var(--card)));
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  .article-nav__card:focus-visible .article-nav__title,
+  .article-nav__card:focus-visible .article-nav__arrow {
+    color: hsl(var(--primary));
+  }
+  .article-nav__card--prev:focus-visible .article-nav__arrow {
+    transform: translateX(-3px);
+  }
+  .article-nav__card--next:focus-visible .article-nav__arrow {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 639px) {
+    .article-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .article-nav__card--prev,
+    .article-nav__card--next {
+      grid-column: 1;
+      padding: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .article-nav__card,
+    .article-nav__arrow,
+    .article-nav__title {
+      transition: none;
+    }
+    .article-nav__card--prev:hover .article-nav__arrow,
+    .article-nav__card--next:hover .article-nav__arrow,
+    .article-nav__card--prev:focus-visible .article-nav__arrow,
+    .article-nav__card--next:focus-visible .article-nav__arrow {
+      transform: none;
+    }
+  }
+</style>

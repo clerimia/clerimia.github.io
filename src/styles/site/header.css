@@ -78,10 +78,8 @@
 .site-nav__links a:active {
   color: hsl(var(--primary-active));
 }
-.site-search-label {
-  display: none;
-}
-.site-nav .site-search-button--mobile {
+.site-nav__sep,
+.site-terminal-button--mobile {
   display: none;
 }
 .site-header__actions {
@@ -89,10 +87,10 @@
   gap: 4px;
 }
 
-/* 命中区域 44px，36px 的细边框只表达工具按钮的分组。 */
+/* 命中区域 44px，悬停与聚焦时呈现 36px 柔和底色。 */
 .site-square-button {
   --icon-button-inset: 4px;
-  --icon-button-radius: 8px;
+  --icon-button-radius: var(--radius-control);
   position: relative;
   display: inline-grid;
   flex-shrink: 0;
@@ -108,6 +106,7 @@
   cursor: pointer;
 }
 .site-square-button:hover {
+  background: transparent;
   color: hsl(var(--primary));
 }
 .site-square-button:active {
@@ -164,10 +163,13 @@
     gap: 12px;
   }
   .site-brand__logo {
-    width: 132px;
+    width: 124px;
   }
   .site-header__actions {
     margin-left: auto;
+  }
+  .site-header__actions .site-terminal-button--desktop {
+    display: none;
   }
   .site-menu-button {
     display: inline-grid;
@@ -178,11 +180,11 @@
     display: grid;
     grid-template-rows: 0fr;
     margin: 0;
-    padding: 12px 16px;
+    padding: 8px;
     border: 1px solid hsl(var(--border));
     border-radius: var(--radius-panel);
-    background: hsl(var(--background));
-    box-shadow: 0 8px 20px -12px rgb(0 0 0 / 24%);
+    background: hsl(var(--card));
+    box-shadow: var(--elevation-md);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -212,28 +214,49 @@
     align-items: stretch;
   }
   .site-nav__links a {
-    justify-content: flex-end;
-    min-height: 48px;
-    padding: 8px;
-    font-size: 16px;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+    transition:
+      background-color var(--motion-feedback) var(--motion-feedback-easing),
+      color var(--motion-feedback) var(--motion-feedback-easing);
   }
-  .site-header__actions .site-search-button--desktop {
-    display: none;
+  .site-nav__links a:hover,
+  .site-nav__links a:focus-visible {
+    background: color-mix(in srgb, hsl(var(--accent)) 45%, transparent);
+    color: hsl(var(--primary));
   }
-  .site-nav .site-search-button--mobile {
+  .site-nav__sep {
+    display: block;
+    height: 1px;
+    margin: 6px 8px;
+    background: hsl(var(--border));
+  }
+  .site-terminal-button--mobile {
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
     width: 100%;
-    min-height: 48px;
-    padding: 8px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: hsl(var(--muted-foreground));
+    font-size: 15px;
+    font-weight: 400;
   }
-  .site-nav .site-search-button::before {
-    content: none;
+  .site-terminal-button--mobile:hover,
+  .site-terminal-button--mobile:focus-visible {
+    background: color-mix(in srgb, hsl(var(--accent)) 45%, transparent);
+    color: hsl(var(--primary));
   }
-  .site-search-label {
-    display: inline;
-    font-size: 16px;
+  .site-terminal-button__glyph {
+    font: 13px var(--font-family-mono);
+    color: inherit;
   }
 }
 

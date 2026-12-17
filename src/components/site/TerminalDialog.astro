@@ -24,7 +24,12 @@ const routes = {
         id='terminal-close'
         type='button'
         aria-label='关闭终端'
-      />
+        title='关闭终端'
+      >
+        <svg viewBox='0 0 8 8' aria-hidden='true'>
+          <path d='M1.75 1.75L6.25 6.25M6.25 1.75L1.75 6.25' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' />
+        </svg>
+      </button>
       <button
         class='dialog-light dialog-light--y'
         id='terminal-minimize'
@@ -32,15 +37,23 @@ const routes = {
         aria-label='最小化终端'
         disabled
         aria-disabled='true'
-      />
+      >
+        <svg viewBox='0 0 8 8' aria-hidden='true'>
+          <path d='M1.5 4H6.5' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' />
+        </svg>
+      </button>
       <button
         class='dialog-light dialog-light--g'
         id='terminal-maximize'
         type='button'
-        aria-label='最大化终端'
-        disabled
-        aria-disabled='true'
-      />
+        aria-label='切换终端大小'
+        title='切换终端大小'
+        aria-pressed='false'
+      >
+        <svg viewBox='0 0 8 8' aria-hidden='true'>
+          <path d='M1.75 4.25V6.25H3.75M6.25 3.75V1.75H4.25' fill='none' stroke='currentColor' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
+        </svg>
+      </button>
     </div>
     <div class='dialog-title'>
       <h2 id='terminal-heading'>clerimia@blog:~</h2>
@@ -61,7 +74,7 @@ const routes = {
     authorDesc='合肥工业大学在读，关注 AI Agent 与全栈开发。'
     welcome=''
     {routes}
-    social={{ github: 'https://github.com/clerimia', email: '1525258693@qq.com' }}
+    social={{ github: 'https://github.com/clerimia', x: 'https://x.com/clerimia04', email: '1525258693@qq.com' }}
   />
 </dialog>
 
@@ -69,6 +82,7 @@ const routes = {
   const terminalDialog = document.getElementById('terminal-dialog') as HTMLDialogElement | null
   const terminalTriggers = document.querySelectorAll<HTMLElement>('[data-terminal-trigger]')
   const terminalClose = document.getElementById('terminal-close')
+  const terminalMaximize = document.getElementById('terminal-maximize')
   let terminalReturnFocus: HTMLElement | null = null
 
   function setTriggerState(open: boolean) {
@@ -101,6 +115,11 @@ const routes = {
     button.addEventListener('click', () => openTerminal(button))
   })
   terminalClose?.addEventListener('click', () => terminalDialog?.close())
+  terminalMaximize?.addEventListener('click', () => {
+    if (!terminalDialog) return
+    const expanded = terminalDialog.classList.toggle('terminal-dialog--expanded')
+    terminalMaximize.setAttribute('aria-pressed', String(expanded))
+  })
 
   terminalDialog?.addEventListener('click', (event) => {
     if (event.target !== terminalDialog) return
@@ -114,9 +133,19 @@ const routes = {
   })
 
   terminalDialog?.addEventListener('close', () => {
+    terminalDialog.classList.remove('terminal-dialog--expanded')
+    terminalMaximize?.setAttribute('aria-pressed', 'false')
     document.documentElement.classList.remove('terminal-modal-open')
     setTriggerState(false)
-    terminalReturnFocus?.focus()
+    if (
+      terminalReturnFocus?.isConnected &&
+      !terminalReturnFocus.closest('[inert]') &&
+      terminalReturnFocus.getClientRects().length
+    ) {
+      terminalReturnFocus.focus()
+    } else {
+      document.getElementById('site-menu-toggle')?.focus()
+    }
   })
 
   terminalDialog?.addEventListener('keydown', (event) => {

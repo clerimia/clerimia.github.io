@@ -30,20 +30,20 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
             ))
           }
         </div>
-        <a
-          class={cn(
-            buttonVariants({ variant: 'ghost', size: 'icon' }),
-            'site-square-button site-search-button site-search-button--mobile'
-          )}
-          data-slot='button'
-          data-variant='ghost'
-          data-size='icon'
-          href='/search'
-          aria-label='搜索'
-          title='搜索'
+        <div class='site-nav__sep' aria-hidden='true'></div>
+        <Button
+          className='site-terminal-button--mobile'
+          data-terminal-trigger
+          type='button'
+          variant='ghost'
+          aria-label='打开终端'
+          aria-haspopup='dialog'
+          aria-controls='terminal-dialog'
+          aria-expanded='false'
         >
-          <span class='site-search-label'>搜索</span><Icon name='search' />
-        </a>
+          <span class='site-terminal-button__glyph' aria-hidden='true'>&gt;_</span>
+          <span>Terminal</span>
+        </Button>
       </div>
     </nav>
 
@@ -51,7 +51,7 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
       <a
         class={cn(
           buttonVariants({ variant: 'ghost', size: 'icon' }),
-          'site-square-button site-icon-button site-search-button site-search-button--desktop'
+          'site-square-button site-icon-button site-search-button'
         )}
         data-slot='button'
         data-variant='ghost'
@@ -63,7 +63,7 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
         <Icon name='search' />
       </a>
       <Button
-        className='site-square-button site-icon-button site-terminal-button'
+        className='site-square-button site-icon-button site-terminal-button site-terminal-button--desktop'
         data-terminal-trigger
         type='button'
         variant='ghost'
@@ -121,10 +121,10 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
     const nav = document.getElementById('site-navigation')
     if (!header || !menu || !nav) return
     const narrow = matchMedia('(max-width: 760px)')
-    function setMenu(open, restoreFocus = false) {
+    function setMenu(open, restoreFocus = false, skipFocus = false) {
       open = open && narrow.matches
       // 关闭动画开始前移走焦点，折叠内容同时退出键盘和辅助技术的浏览范围。
-      if (!open && (restoreFocus || nav.contains(document.activeElement))) {
+      if (!open && !skipFocus && (restoreFocus || nav.contains(document.activeElement))) {
         const target = narrow.matches ? menu : header.querySelector('.site-brand')
         target?.focus({ preventScroll: true })
       }
@@ -165,7 +165,12 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
       }
     })
     nav.addEventListener('click', (event) => {
-      if (narrow.matches && event.target.closest('a[href]')) setMenu(false)
+      if (!narrow.matches) return
+      if (event.target.closest('[data-terminal-trigger]')) {
+        setMenu(false, false, true)
+      } else if (event.target.closest('a[href]')) {
+        setMenu(false)
+      }
     })
     document.addEventListener('click', (event) => {
       if (!header.contains(event.target)) setMenu(false, nav.contains(document.activeElement))
@@ -235,7 +240,7 @@ const isActive = (link: string) => pathname === link || pathname.startsWith(`${l
       typeof document.querySelector === 'function'
         ? document.querySelector('meta[name="theme-color"]')
         : null
-    meta?.setAttribute('content', isDark ? '#191d1c' : '#f9fcf9')
+    meta?.setAttribute('content', isDark ? '#191d1c' : '#f7f7f7')
   }
 
   applyStoredTheme()

@@ -59,11 +59,11 @@ const isHome = Astro.url.pathname === '/'
           back && (
             <a
               class={cn(
-                buttonVariants({ variant: 'secondary', size: 'sm' }),
-                'site-back text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                buttonVariants({ variant: 'ghost', size: 'sm' }),
+                'site-back -ms-2.5 text-muted-foreground hover:bg-secondary hover:text-foreground'
               )}
               data-slot='button'
-              data-variant='secondary'
+              data-variant='ghost'
               data-size='sm'
               href={back}
               data-astro-prefetch

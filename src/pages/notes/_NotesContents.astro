@@ -1,7 +1,11 @@
 ---
 import { type CollectionEntry } from 'astro:content'
 
+import DirectionalArrow from '@/components/site/DirectionalArrow.astro'
+import FormattedDate from '@/components/site/FormattedDate.astro'
+import TagLink from '@/components/tags/TagLink.astro'
 import { getBlogCollection } from '@/lib/content'
+import { getTagUrl } from '@/lib/tags'
 import { cn } from '@/lib/ui'
 
 export const prerender = true
@@ -46,49 +50,98 @@ const flat = groups.length === 1 && !groups[0].title
 
 type Props = {
   title?: boolean
+  variant?: 'list' | 'cards'
   class?: string
 }
 
-const { title = true, class: className, ...props } = Astro.props
+const { title = true, variant = 'list', class: className, ...props } = Astro.props
 ---
 
 <docs-toc class={cn('not-prose', className)} {...props}>
   {title && <h2 class='text-foreground font-medium'>Contents</h2>}
 
   {
-    flat && (
-      <ul class='mt-4 flex flex-col'>
-        {groups[0].docs.map((doc) => (
-          <li class='docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl'>
-            <a class='flex-1 hover:text-foreground' href={`/notes/${doc.id}`}>
-              {doc.data.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-
-  {
-    !flat && (
-      <ul class='mt-4 flex flex-col gap-y-5'>
+    variant === 'cards' ? (
+      <div class='flex flex-col gap-8'>
         {groups.map(({ title: cateTitle, docs }) => (
-          <li>
+          <section>
             {cateTitle && (
-              <h3 class='text-muted-foreground text-xs tracking-widest uppercase'>{cateTitle}</h3>
+              <h2 class='mb-3 text-xs font-medium tracking-widest uppercase text-muted-foreground'>
+                {cateTitle}
+              </h2>
             )}
-            <ul class='mt-2 flex flex-col'>
-              {docs.map((doc) => (
-                <li class='docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl'>
-                  <a class='flex-1 hover:text-foreground' href={`/notes/${doc.id}`}>
-                    {doc.data.title}
-                  </a>
-                </li>
-              ))}
+            <ul class='flex flex-col gap-4 p-0 m-0 list-none'>
+              {docs.map((doc) => {
+                const noteDate = doc.data.updatedDate ?? doc.data.publishDate
+                return (
+                  <li class='note-card'>
+                    <a
+                      class='note-card__link direction-arrow-trigger'
+                      href={`/notes/${doc.id}`}
+                      data-astro-prefetch
+                    >
+                      <div class='note-card__content'>
+                        {noteDate && <FormattedDate class='note-card__date' date={noteDate} />}
+                        <div class='note-card__heading'>
+                          <span class='note-card__title'>{doc.data.title}</span>
+                          <DirectionalArrow />
+                        </div>
+                        {doc.data.description && (
+                          <p class='note-card__summary'>{doc.data.description}</p>
+                        )}
+                      </div>
+                    </a>
+                    {doc.data.tags.length > 0 && (
+                      <ul class='note-card__tags' aria-label='笔记标签'>
+                        {doc.data.tags.map((tag: string) => (
+                          <li>
+                            <TagLink href={getTagUrl('notes', tag)}>{tag}</TagLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
-          </li>
+          </section>
         ))}
-      </ul>
+      </div>
+    ) : (
+      <>
+        {flat && (
+          <ul class='mt-4 flex flex-col'>
+            {groups[0].docs.map((doc) => (
+              <li class='docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl'>
+                <a class='flex-1 hover:text-foreground' href={`/notes/${doc.id}`}>
+                  {doc.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!flat && (
+          <ul class='mt-4 flex flex-col gap-y-5'>
+            {groups.map(({ title: cateTitle, docs }) => (
+              <li>
+                {cateTitle && (
+                  <h3 class='text-muted-foreground text-xs tracking-widest uppercase'>{cateTitle}</h3>
+                )}
+                <ul class='mt-2 flex flex-col'>
+                  {docs.map((doc) => (
+                    <li class='docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl'>
+                      <a class='flex-1 hover:text-foreground' href={`/notes/${doc.id}`}>
+                        {doc.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
     )
   }
 </docs-toc>
@@ -133,6 +186,114 @@ const { title = true, class: className, ...props } = Astro.props
 
     &::before {
       background-color: hsl(var(--primary));
+    }
+  }
+
+  .note-card {
+    position: relative;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-panel);
+    background: hsl(var(--card));
+    transition:
+      background-color var(--motion-feedback) var(--motion-feedback-easing),
+      border-color var(--motion-feedback) var(--motion-feedback-easing);
+  }
+
+  @media (hover: hover) {
+    .note-card:has(.note-card__link:hover) {
+      border-color: hsl(var(--primary) / 0.45);
+      background: color-mix(in srgb, hsl(var(--accent)) 30%, hsl(var(--card)));
+    }
+  }
+
+  .note-card:has(.note-card__link:focus-visible) {
+    border-color: hsl(var(--primary) / 0.45);
+    background: color-mix(in srgb, hsl(var(--accent)) 30%, hsl(var(--card)));
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
+
+  .note-card__link {
+    display: block;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+  }
+
+  .note-card__link:focus-visible {
+    outline: none;
+  }
+
+  .note-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .note-card__date {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: hsl(var(--muted-foreground));
+    font-size: var(--font-meta);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-card__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .note-card__title {
+    flex: 1;
+    min-width: 0;
+    color: hsl(var(--foreground));
+    font-size: var(--font-item-title);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .note-card__link:hover .note-card__title,
+  .note-card__link:focus-visible .note-card__title {
+    color: hsl(var(--primary));
+  }
+
+  .note-card__heading :global(.direction-arrow) {
+    margin-top: 3px;
+  }
+
+  .note-card__summary {
+    margin: var(--space-2) 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: var(--font-ui);
+    line-height: 1.6;
+  }
+
+  .note-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: var(--space-2) -5px -5px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .note-card__tags :global(.tag-pill) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 680px) {
+    .note-card {
+      padding: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .note-card {
+      transition: none;
     }
   }
 </style>

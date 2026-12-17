@@ -29,6 +29,7 @@ export const theme = {
   footer: {
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/clerimia' },
+      { icon: 'x', label: 'X', href: 'https://x.com/clerimia04' },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
   },

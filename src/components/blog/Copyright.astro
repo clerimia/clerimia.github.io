@@ -37,7 +37,7 @@ const shares = {
   },
   x: {
     label: '分享到 X',
-    link: `https://x.com/intent/tweet?text='${title}'&url='${Astro.url}'&via='${config.author}'`
+    link: `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(String(Astro.url))}&via=clerimia04`
   },
   bluesky: {
     label: '分享到 Bluesky',
@@ -47,9 +47,9 @@ const shares = {
 ---
 
 <Card
-  className={cn('relative gap-y-2 rounded-xl bg-transparent px-3 py-2 sm:px-4 sm:py-3', className)}
+  className={cn('relative gap-y-2.5 rounded-lg border border-border bg-card px-4 py-4 sm:px-5 sm:py-4', className)}
 >
-  <Icon class='absolute end-4 top-4 size-20 opacity-10' name='copyright' aria-hidden='true' />
+  <Icon class='absolute end-4 top-4 size-16 opacity-[0.04]' name='copyright' aria-hidden='true' />
 
   {/* 标题与地址 */}
   <div class='flex flex-col'>

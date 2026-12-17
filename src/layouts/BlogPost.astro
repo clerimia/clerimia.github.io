@@ -13,7 +13,7 @@ import PageLayout from '@/layouts/ContentLayout.astro'
 import Copyright from '@/components/blog/Copyright.astro'
 import Hero from '@/components/blog/Hero.astro'
 import PostTOC from '@/components/blog/PostTOC.astro'
-import { Comment, PageInfo } from '@/components/comments'
+import { Comment } from '@/components/comments'
 import { getPostSectionUrl } from '@/lib/posts'
 import { getEntrySection } from '@/lib/tags'
 
@@ -68,8 +68,12 @@ const hasSidebar = headings.some((heading) => heading.depth <= 3)
   {hasSidebar && <PostTOC {headings} slot='sidebar' />}
 
   <Fragment slot='header'>
-    <Hero {data} {remarkPluginFrontmatter} section={getEntrySection(Astro.props.post)} />
-    {!isDraft && enableComment && <PageInfo comment class='mt-4' />}
+    <Hero
+      {data}
+      {remarkPluginFrontmatter}
+      section={getEntrySection(Astro.props.post)}
+      comment={!isDraft && enableComment}
+    />
   </Fragment>
 
   <slot />

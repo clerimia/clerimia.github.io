@@ -123,6 +123,21 @@ const posts = (await getPosts()).filter((post) => post.data.section === 'blog').
               data-slot='button'
               data-variant='ghost'
               data-size='icon'
+              href='https://x.com/clerimia04'
+              target='_blank'
+              rel='me noopener noreferrer'
+              aria-label='X (@clerimia04)'
+            >
+              <Icon name='x' />
+            </a>
+            <a
+              class={cn(
+                buttonVariants({ variant: 'ghost', size: 'icon' }),
+                'home-social-button site-icon-button'
+              )}
+              data-slot='button'
+              data-variant='ghost'
+              data-size='icon'
               href='mailto:1525258693@qq.com'
               aria-label='发送邮件'
             >

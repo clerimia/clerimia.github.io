@@ -15,7 +15,7 @@
      Primitive colors · neutral / green identity / wine night / status
      --------------------------------------------------------------------- */
   --primitive-neutral-0: 0.00000 0.00000% 100.00000%; /* #ffffff */
-  --primitive-neutral-50: 0.00000 0.00000% 98.03922%; /* #fafafa */
+  --primitive-neutral-50: 0.00000 0.00000% 96.86275%; /* #f7f7f7 */
   --primitive-neutral-100: 0.00000 0.00000% 96.07843%; /* #f5f5f5 */
   --primitive-neutral-200: 0.00000 0.00000% 93.33333%; /* #eeeeee */
   --primitive-neutral-250: 0.00000 0.00000% 94.11765%; /* #f0f0f0 */
@@ -225,7 +225,9 @@
   --z-dialog: 70;
   --z-toast: 80;
 
-  --font-family-sans: Satoshi, 'Microsoft YaHei', system-ui, sans-serif;
+  --font-family-sans:
+    Satoshi, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'HarmonyOS Sans SC',
+    'Microsoft YaHei', system-ui, sans-serif;
   --font-family-mono: ui-monospace, Consolas, monospace;
 
   /* Content roles. Component text uses Tailwind's text-xs / text-sm / text-base. */
@@ -294,7 +296,7 @@
   --accent-foreground: var(--primitive-neutral-800);
   --destructive: var(--primitive-red-600);
   --destructive-foreground: var(--primitive-neutral-0);
-  --border: var(--primitive-neutral-500);
+  --border: var(--primitive-neutral-300);
   --input: var(--primitive-neutral-500);
   --ring: var(--primitive-green-700);
   --chart-1: var(--primitive-green-600);
@@ -308,7 +310,7 @@
   --sidebar-primary-foreground: var(--primitive-neutral-0);
   --sidebar-accent: var(--primitive-neutral-200);
   --sidebar-accent-foreground: var(--primitive-neutral-800);
-  --sidebar-border: var(--primitive-neutral-500);
+  --sidebar-border: var(--primitive-neutral-300);
   --sidebar-ring: var(--primitive-green-700);
 
   /* Site extensions */
@@ -324,10 +326,10 @@
 
   /* Terminal sub-theme: complete colors, not HSL channels. */
   --term-canvas: hsl(var(--primitive-neutral-0));
-  --term-edge: hsl(var(--primitive-neutral-500));
+  --term-edge: hsl(var(--primitive-neutral-300));
   --term-muted: hsl(var(--primitive-neutral-600));
-  --term-chrome: hsl(var(--primitive-neutral-0));
-  --term-chrome-edge: hsl(var(--primitive-neutral-500));
+  --term-chrome: hsl(var(--primitive-neutral-100));
+  --term-chrome-edge: hsl(var(--primitive-neutral-300));
   --term-foreground: hsl(var(--primitive-neutral-800));
 }
 
@@ -353,7 +355,7 @@
   --accent-foreground: var(--primitive-neutral-200);
   --destructive: var(--primitive-red-300);
   --destructive-foreground: var(--primitive-wine-950);
-  --border: var(--primitive-neutral-550);
+  --border: var(--primitive-neutral-700);
   --input: var(--primitive-neutral-550);
   --ring: var(--primitive-green-300);
   --chart-1: var(--primitive-green-300);
@@ -367,7 +369,7 @@
   --sidebar-primary-foreground: var(--primitive-wine-950);
   --sidebar-accent: var(--primitive-neutral-750);
   --sidebar-accent-foreground: var(--primitive-neutral-200);
-  --sidebar-border: var(--primitive-neutral-550);
+  --sidebar-border: var(--primitive-neutral-700);
   --sidebar-ring: var(--primitive-green-300);
 
   --brand: var(--primitive-green-300);

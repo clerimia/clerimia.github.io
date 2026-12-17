@@ -105,21 +105,24 @@ const helpRows: Array<[string, string]> = [
       <span class='wt-prompt' data-wt='prompt' aria-hidden='true'
         ><span class='wt-prompt-user'>{user}</span><span class='wt-prompt-at'>@</span><span
           class='wt-prompt-host'>{host}</span
-        ><span class='wt-prompt-cwd'>{cwd}</span><span class='wt-prompt-sigil'>❯</span></span
+        ><span class='wt-prompt-sep'>:</span><span class='wt-prompt-cwd'>{cwd}</span><span
+          class='wt-prompt-sigil'>❯</span
+        ></span
       >
       <span class='wt-input-wrap'>
         <Input
-          className='wt-input'
+          className='wt-input h-[1.7em] rounded-none border-0 bg-transparent px-0 py-0 text-[length:inherit] md:text-[length:inherit] shadow-none focus-visible:border-transparent focus-visible:ring-0 dark:bg-transparent'
           data-wt='input'
           spellCheck={false}
           autoComplete='off'
           autoCapitalize='off'
           autoCorrect='off'
           aria-label='终端输入'
-          placeholder='help'
+          placeholder='输入命令，如 help、ls、theme…'
         />
         <span class='wt-block-caret' data-wt='caret' aria-hidden='true'></span>
       </span>
+      <span class='wt-input-hint' aria-hidden='true'>↵</span>
     </div>
   </div>
 </div>
@@ -200,7 +203,7 @@ const helpRows: Array<[string, string]> = [
     }
 
     function scrollToBottom() {
-      bodyEl.scrollTop = bodyEl.scrollHeight
+      outputEl.scrollTop = outputEl.scrollHeight
     }
 
     /* ===== 光标定位（镜像量宽） ===== */
@@ -388,7 +391,7 @@ const helpRows: Array<[string, string]> = [
       inputEl.placeholder = ''
     })
     inputEl.addEventListener('blur', function () {
-      if (!inputEl.value) inputEl.placeholder = 'help'
+      if (!inputEl.value) inputEl.placeholder = '输入命令，如 help、ls、theme…'
     })
 
     inputEl.addEventListener('keydown', function (e) {

@@ -1,13 +1,13 @@
 ---
+import { Image } from 'astro:assets'
 import links from '@/public/links.json'
+import trellisDark from '@/assets/links-trellis-dark.jpg'
+import trellisLight from '@/assets/links-trellis-light.jpg'
 
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { Comment } from '@/components/comments'
 import FriendList from '@/components/links/FriendList.astro'
-import GardenSprout from '@/components/links/GardenSprout.astro'
-import GardenVine from '@/components/links/GardenVine.astro'
 import LinkDisclosure from '@/components/links/LinkDisclosure.astro'
-import Timeline from '@/components/site/Timeline.astro'
 import { Button } from '@/components/ui/button'
 import config from '@/site-config'
 
@@ -17,95 +17,209 @@ const { friends } = links
 const linksConf = config.integ.links!
 const friendInfoText = linksConf.applyTip.map(({ name, val }) => `${name}: ${val}`).join('\n')
 const linkEditPage = 'https://github.com/clerimia/clerimia.github.io/blob/main/public/links.json'
+const friendCount = friends[0].link_list.length
+const recentLogs = linksConf.logbook.slice(0, 3)
+const olderLogs = linksConf.logbook.slice(3)
 ---
 
-<PageLayout meta={{ title: 'Links' }} back='/'>
+<PageLayout meta={{ title: 'Links' }}>
   <main class='site-page-main garden-page' data-pagefind-body>
-    <header class='garden-header' id='content-header'>
-      <h1>友链<GardenSprout /></h1>
-      <p>一些我喜欢的小天地。</p>
-      {
-        friends[0].link_list.length > 0 && (
-          <div class='garden-actions'>
-            <span>{friends[0].link_list.length} 位朋友</span>
-            <Button type='button' className='garden-random' data-random-friend>
-              随便逛逛 <span aria-hidden='true'>→</span>
-            </Button>
-          </div>
-        )
-      }
-      <GardenVine />
-    </header>
-    <section class='garden-friends' aria-label='朋友的博客'>
-      <FriendList list={friends[0]} />
-      <p class='garden-caption'><GardenSprout />让喜欢的站点，在这里拥有一小块地方。</p>
-    </section>
-    <div class='reading-column'>
-      <LinkDisclosure title='暂时失联的站点'>
-        <FriendList list={friends[1]} />
-      </LinkDisclosure>
-      <LinkDisclosure title='友链变动记录'>
-        <Timeline events={linksConf.logbook} />
-      </LinkDisclosure>
-    </div>
-    <section class='garden-recommendations' aria-labelledby='special-links'>
-      <h2 id='special-links'>推荐链接</h2>
-      <ul>
-        {
-          friends[2].link_list.map((friend) => (
-            <li>
-              <a href={friend.link} target='_blank' rel='noopener noreferrer'>
-                {friend.name}
-                <span aria-hidden='true'>↗</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-    <section class='garden-section reading-column' aria-labelledby='apply-links'>
-      <h2 id='apply-links'>申请友链</h2>
-      <div class='friend-info-heading'>
-        <p>本站信息</p>
-        <Button
-          variant='outline'
-          className='friend-info-copy'
-          type='button'
-          data-copy-value={friendInfoText}
-          data-copy-label='全部站点信息'
-          aria-label='一键复制站点信息'
-          aria-describedby='friend-copy-status'
-        >
-          一键复制
-        </Button>
-      </div>
-      <dl class='friend-info not-prose'>
-        {
-          linksConf.applyTip.map(({ name, val }) => (
-            <>
-              <dt>{name}:</dt>
-              <dd>
-                <samp>{val}</samp>
-              </dd>
-            </>
-          ))
-        }
-      </dl>
-      <p class='friend-copy-status' id='friend-copy-status' role='status' aria-atomic='true'>
-        Name、Desc、Link、Avatar 将一起复制。
-      </p>
+    <section class='trellis-scene' aria-labelledby='links-heading'>
+      <div class='trellis-backdrop'>
+        <Image
+          class='trellis-bg trellis-bg--light'
+          src={trellisLight}
+          alt=''
+          width={1344}
+          loading='eager'
+          aria-hidden='true'
+        />
+        <Image
+          class='trellis-bg trellis-bg--dark'
+          src={trellisDark}
+          alt=''
+          width={1344}
+          loading='eager'
+          aria-hidden='true'
+        />
+        <div class='trellis-scrim' aria-hidden='true'></div>
 
-      <p>
-        可以通过下方留言，或到 <a href={linkEditPage} target='_blank' rel='noopener noreferrer'
-          >仓库</a
-        > 提交 PR 申请友链。要求：
-      </p>
-      <ul>
-        <li>站点能正常访问，且有正式域名</li>
-        <li>有一定数量的原创内容，且近期更新过</li>
-        <li>内容合规</li>
-      </ul>
+        <header class='trellis-topbar' id='content-header'>
+          <div class='trellis-title-badge'>
+            <h1 id='links-heading'>Links</h1>
+            <p>
+              月之森角落的黄瓜架，挂着我常去串门的几处小天地（{friendCount} 块木牌在架）。
+            </p>
+          </div>
+          {
+            friendCount > 0 && (
+              <Button type='button' variant='outline' className='trellis-random' data-random-friend>
+                随便逛逛 <span aria-hidden='true'>→</span>
+              </Button>
+            )
+          }
+        </header>
+
+        <div
+          class='trellis-gallery'
+          data-trellis-gallery
+          data-scrollable='false'
+          data-can-prev='false'
+          data-can-next='false'
+        >
+          <button
+            type='button'
+            class='trellis-nav-btn trellis-nav-btn--prev'
+            data-gallery-prev
+            aria-label='向左浏览友链挂牌'
+            disabled
+          >
+            <svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+              <path d='m15 18-6-6 6-6' />
+            </svg>
+          </button>
+
+          <div class='trellis-rail-wrap garden-friends' data-gallery-track>
+            <FriendList list={friends[0]} variant='trellis' showEmptySlot emptyHref='#apply-links' />
+          </div>
+
+          <button
+            type='button'
+            class='trellis-nav-btn trellis-nav-btn--next'
+            data-gallery-next
+            aria-label='向右浏览友链挂牌'
+            disabled
+          >
+            <svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+              <path d='m9 18 6-6-6-6' />
+            </svg>
+          </button>
+
+          <div class='trellis-progress' aria-hidden='true'>
+            <div class='trellis-progress__track'>
+              <div class='trellis-progress__thumb' data-gallery-thumb></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <div class='garden-bench'>
+      <section class='garden-bench-card garden-log-card' aria-labelledby='garden-log-heading'>
+        <div class='bench-card__head'>
+          <div>
+            <h2 id='garden-log-heading'>园艺日志</h2>
+            <p class='bench-card__sub'>记录这片黄瓜架的每一次变动</p>
+          </div>
+          <span class='bench-card__stamp'>
+            LOG · {String(linksConf.logbook.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        <ul class='garden-log-list'>
+          {
+            recentLogs.map((event) => (
+              <li class='garden-log-item'>
+                <time datetime={event.date}>{event.date}</time>
+                <span>
+                  <Fragment set:html={event.content} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          olderLogs.length > 0 && (
+            <details class='garden-log-more'>
+              <summary>展开更早的 {olderLogs.length} 条记录</summary>
+              <ul class='garden-log-list garden-log-list--more'>
+                {olderLogs.map((event) => (
+                  <li class='garden-log-item'>
+                    <time datetime={event.date}>{event.date}</time>
+                    <span>
+                      <Fragment set:html={event.content} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+
+        {
+          friends[1].link_list.length > 0 && (
+            <LinkDisclosure title='暂时失联的站点'>
+              <FriendList list={friends[1]} variant='compact' />
+            </LinkDisclosure>
+          )
+        }
+
+        <footer class='bench-card__foot garden-recommendations' aria-labelledby='special-links'>
+          <span id='special-links'>温室致谢</span>
+          <ul>
+            {
+              friends[2].link_list.map((friend) => (
+                <li>
+                  <a href={friend.link} target='_blank' rel='noopener noreferrer'>
+                    {friend.name}
+                    <span aria-hidden='true'>↗</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </footer>
+      </section>
+
+      <section
+        class='garden-bench-card garden-apply-card'
+        id='apply-links'
+        aria-labelledby='apply-links-heading'
+      >
+        <div class='bench-card__head'>
+          <div>
+            <h2 id='apply-links-heading'>申请友链 · 种子交换卡</h2>
+            <p class='bench-card__sub'>Name、Desc、Link、Avatar 将一起复制</p>
+          </div>
+          <Button
+            variant='outline'
+            className='bench-copy-pill'
+            type='button'
+            data-copy-value={friendInfoText}
+            data-copy-label='全部站点信息'
+            aria-label='一键复制站点信息'
+            aria-describedby='friend-copy-status'
+          >
+            一键复制
+          </Button>
+        </div>
+
+        <dl class='friend-info not-prose'>
+          {
+            linksConf.applyTip.map(({ name, val }) => (
+              <>
+                <dt>{name}</dt>
+                <dd>
+                  <samp>{val}</samp>
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+
+        <p class='friend-copy-status' id='friend-copy-status' role='status' aria-atomic='true'>
+          点击右上角即可复制全部站点信息。
+        </p>
+
+        <footer class='bench-card__foot'>
+          可通过下方留言或到{' '}
+          <a href={linkEditPage} target='_blank' rel='noopener noreferrer'>仓库</a>{' '}
+          提交 PR 申请：站点可正常访问且有正式域名、有一定数量近期更新的原创内容、内容合规。
+        </footer>
+      </section>
+    </div>
+
     <div class='garden-section reading-column' data-pagefind-ignore><Comment /></div>
   </main>
 </PageLayout>
@@ -113,7 +227,9 @@ const linkEditPage = 'https://github.com/clerimia/clerimia.github.io/blob/main/p
 <script is:inline>
   ;(() => {
     const button = document.querySelector('[data-random-friend]')
-    const links = Array.from(document.querySelectorAll('.garden-friends .friend-plot'))
+    const links = Array.from(
+      document.querySelectorAll('.garden-friends .friend-plot:not(.friend-plot--empty)')
+    )
     let previous = -1
     button?.addEventListener('click', () => {
       if (!links.length) return
@@ -122,6 +238,20 @@ const linkEditPage = 'https://github.com/clerimia/clerimia.github.io/blob/main/p
         .filter((index) => links.length === 1 || index !== previous)
       previous = candidates[Math.floor(Math.random() * candidates.length)]
       links[previous].click()
+    })
+
+    const emptyPlot = document.querySelector('.garden-friends .friend-plot--empty')
+    const applyCard = document.getElementById('apply-links')
+    let highlightTimer = 0
+    emptyPlot?.addEventListener('click', (event) => {
+      if (!applyCard) return
+      event.preventDefault()
+      applyCard.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      applyCard.classList.add('is-bench-highlight')
+      clearTimeout(highlightTimer)
+      highlightTimer = window.setTimeout(() => {
+        applyCard.classList.remove('is-bench-highlight')
+      }, 1600)
     })
   })()
 </script>
@@ -147,75 +277,216 @@ const linkEditPage = 'https://github.com/clerimia/clerimia.github.io/blob/main/p
   })
 </script>
 
-<style>
-  .friend-info-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .friend-info-heading p {
-    margin: 0;
-  }
-  .friend-info-copy {
-    min-height: 44px;
-    padding: 6px 16px;
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius-control);
-    background: hsl(var(--card));
-    color: hsl(var(--foreground));
-    font-size: var(--font-ui);
-    cursor: pointer;
-    transition:
-      color 200ms ease,
-      border-color 200ms ease;
-  }
-  .friend-info-copy:hover,
-  .friend-info-copy:focus-visible {
-    color: hsl(var(--primary));
-    border-color: hsl(var(--primary));
-  }
-  .friend-info-copy:active {
-    color: hsl(var(--primary-active));
-    border-color: hsl(var(--primary-active));
-  }
-  .friend-info {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 4px 8px;
-    margin: 20px 0 12px;
-    padding-inline-start: 12px;
-    border-inline-start: 3px solid hsl(var(--border));
-    color: hsl(var(--foreground));
-    font-size: 14px;
-    font-style: normal;
-  }
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-trellis-gallery]')
+  const track = gallery?.querySelector<HTMLElement>('[data-gallery-track]')
+  const prevBtn = gallery?.querySelector<HTMLButtonElement>('[data-gallery-prev]')
+  const nextBtn = gallery?.querySelector<HTMLButtonElement>('[data-gallery-next]')
+  const thumb = gallery?.querySelector<HTMLElement>('[data-gallery-thumb]')
 
-  .friend-info dt {
-    padding-block: 6px;
-    text-align: end;
-  }
+  if (gallery && track) {
+    const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let animFrame = 0
+    let inertiaFrame = 0
+    let isPointerDown = false
+    let isDragging = false
+    let startX = 0
+    let startScrollLeft = 0
+    let lastX = 0
+    let lastTime = 0
+    let velocity = 0
+    let suppressClickUntil = 0
 
-  .friend-info dd {
-    min-width: 0;
-    margin: 0;
-  }
+    const stopMotion = () => {
+      if (animFrame) {
+        cancelAnimationFrame(animFrame)
+        animFrame = 0
+      }
+      if (inertiaFrame) {
+        cancelAnimationFrame(inertiaFrame)
+        inertiaFrame = 0
+      }
+    }
 
-  .friend-info samp {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    padding: 6px 8px;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    overflow-wrap: anywhere;
-    font-family: ui-monospace, Consolas, monospace;
-    user-select: text;
-  }
+    const syncState = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth)
+      const scrollable = maxScroll > 6
+      const left = track.scrollLeft
+      const canPrev = scrollable && left > 4
+      const canNext = scrollable && left < maxScroll - 4
 
-  .friend-copy-status {
-    min-height: 2em;
-    font-size: 13px;
+      gallery.dataset.scrollable = scrollable ? 'true' : 'false'
+      gallery.dataset.canPrev = canPrev ? 'true' : 'false'
+      gallery.dataset.canNext = canNext ? 'true' : 'false'
+
+      if (prevBtn) prevBtn.disabled = !canPrev
+      if (nextBtn) nextBtn.disabled = !canNext
+
+      if (thumb) {
+        if (!scrollable) {
+          thumb.style.width = '100%'
+          thumb.style.transform = 'translateX(0)'
+        } else {
+          const ratio = Math.max(0.24, Math.min(0.85, track.clientWidth / track.scrollWidth))
+          const thumbPct = ratio * 100
+          const progress = maxScroll > 0 ? left / maxScroll : 0
+          const travelRatio = ((100 - thumbPct) / thumbPct) * progress * 100
+          thumb.style.width = `${thumbPct.toFixed(2)}%`
+          thumb.style.transform = `translateX(${travelRatio.toFixed(2)}%)`
+        }
+      }
+    }
+
+    const smoothScrollTo = (target: number) => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth)
+      const clamped = Math.max(0, Math.min(maxScroll, target))
+      stopMotion()
+
+      if (reducedMotion()) {
+        track.scrollLeft = clamped
+        syncState()
+        return
+      }
+
+      const start = track.scrollLeft
+      const delta = clamped - start
+      if (Math.abs(delta) < 1) return
+
+      const duration = Math.min(520, Math.max(280, Math.abs(delta) * 0.72))
+      const startTime = performance.now()
+
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - startTime) / duration)
+        const eased = 1 - Math.pow(1 - t, 3)
+        track.scrollLeft = start + delta * eased
+        syncState()
+        if (t < 1) {
+          animFrame = requestAnimationFrame(tick)
+        } else {
+          animFrame = 0
+        }
+      }
+
+      animFrame = requestAnimationFrame(tick)
+    }
+
+    const stepBy = (direction: -1 | 1) => {
+      const step = Math.max(220, Math.round(track.clientWidth * 0.72))
+      smoothScrollTo(track.scrollLeft + direction * step)
+    }
+
+    prevBtn?.addEventListener('click', () => stepBy(-1))
+    nextBtn?.addEventListener('click', () => stepBy(1))
+
+    track.addEventListener('dragstart', (event) => {
+      event.preventDefault()
+    })
+
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return
+      if (gallery.dataset.scrollable !== 'true') return
+
+      stopMotion()
+      isPointerDown = true
+      isDragging = false
+      startX = event.clientX
+      lastX = event.clientX
+      startScrollLeft = track.scrollLeft
+      lastTime = performance.now()
+      velocity = 0
+    })
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isPointerDown) return
+      const dx = event.clientX - startX
+      if (!isDragging && Math.abs(dx) > 6) {
+        isDragging = true
+        gallery.classList.add('is-dragging')
+      }
+      if (!isDragging) return
+
+      const now = performance.now()
+      const dt = Math.max(1, now - lastTime)
+      const instantVelocity = (lastX - event.clientX) / dt
+      velocity = velocity * 0.72 + instantVelocity * 0.28
+      lastX = event.clientX
+      lastTime = now
+
+      track.scrollLeft = startScrollLeft - dx
+      syncState()
+    })
+
+    const finishDrag = () => {
+      if (!isPointerDown) return
+      isPointerDown = false
+      const wasDragging = isDragging
+      isDragging = false
+      gallery.classList.remove('is-dragging')
+
+      if (!wasDragging) return
+      suppressClickUntil = performance.now() + 180
+
+      if (reducedMotion() || Math.abs(velocity) < 0.08) return
+
+      let v = Math.max(-2.6, Math.min(2.6, velocity * 16))
+      const coast = () => {
+        if (Math.abs(v) < 0.35) {
+          inertiaFrame = 0
+          return
+        }
+        const prevLeft = track.scrollLeft
+        track.scrollLeft += v
+        syncState()
+        if (Math.abs(track.scrollLeft - prevLeft) < 0.2) {
+          inertiaFrame = 0
+          return
+        }
+        v *= 0.92
+        inertiaFrame = requestAnimationFrame(coast)
+      }
+      inertiaFrame = requestAnimationFrame(coast)
+    }
+
+    window.addEventListener('pointerup', finishDrag)
+    window.addEventListener('pointercancel', finishDrag)
+
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (performance.now() < suppressClickUntil) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+      },
+      true
+    )
+
+    track.addEventListener(
+      'wheel',
+      (event) => {
+        if (gallery.dataset.scrollable !== 'true') return
+        const useHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey
+        if (!useHorizontal) return
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
+        if (delta === 0) return
+        event.preventDefault()
+        stopMotion()
+        track.scrollLeft += delta
+        syncState()
+      },
+      { passive: false }
+    )
+
+    track.addEventListener('scroll', syncState, { passive: true })
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncState)
+      ro.observe(track)
+      if (track.firstElementChild) ro.observe(track.firstElementChild)
+    } else {
+      window.addEventListener('resize', syncState)
+    }
+
+    syncState()
   }
-</style>
+</script>

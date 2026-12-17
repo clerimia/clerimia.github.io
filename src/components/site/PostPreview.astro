@@ -147,27 +147,27 @@ const postDate = data.updatedDate ?? data.publishDate
     .post-preview__link:focus-visible .post-preview__title {
       color: hsl(var(--primary));
     }
-    .post-preview--card .post-preview__link:hover .post-preview__title,
-    .post-preview--card .post-preview__link:focus-visible .post-preview__title {
-      color: hsl(var(--foreground));
-    }
 
     .post-preview--card {
       position: relative;
       padding: var(--space-5) var(--space-6);
       border: 1px solid hsl(var(--border));
       border-radius: var(--radius-panel);
-      background: transparent;
-      transition: background-color var(--motion-feedback) var(--motion-feedback-easing);
+      background: hsl(var(--card));
+      transition:
+        background-color var(--motion-feedback) var(--motion-feedback-easing),
+        border-color var(--motion-feedback) var(--motion-feedback-easing);
     }
 
     @media (hover: hover) {
       .post-preview--card:has(.post-preview__link:hover) {
-        background: hsl(var(--accent));
+        border-color: hsl(var(--primary) / 0.45);
+        background: color-mix(in srgb, hsl(var(--accent)) 30%, hsl(var(--card)));
       }
     }
     .post-preview--card:has(.post-preview__link:focus-visible) {
-      background: hsl(var(--accent));
+      border-color: hsl(var(--primary) / 0.45);
+      background: color-mix(in srgb, hsl(var(--accent)) 30%, hsl(var(--card)));
     }
     @media (prefers-reduced-motion: reduce) {
       .post-preview--card { transition: none; }
