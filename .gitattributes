@@ -1,0 +1,6 @@
+# 统一行尾：仓库内容按 LF 存储与检出。
+#
+# 背景：本仓库原先没有 .gitattributes，Windows 本地默认 core.autocrlf=true 会把工作区
+# 检出成 CRLF，而 oxfmt 与 .editorconfig 都按 LF 校验，结果是每个文件都被判为「未格式化」，
+# `npm run format` 永远失败。加上本文件后，检出与格式化口径一致。
+* text=auto eol=lf

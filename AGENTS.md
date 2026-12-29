@@ -37,7 +37,7 @@
 - **主题**：若叶睦（日间）安静、轻盈、柔和；墨提斯（夜间）开放、活力、戏剧性。绿色是跨主题的共同身份；行动色日间为绿、夜间为酒红，强调发生在合适的操作反馈中，酒红不等同错误。两主题共用信息架构、布局、排版与组件语言；修改相关 UI 时检查两套主题。
 - **内容**：博客 `src/content/blog/`，笔记 `src/content/notes/`，短随笔 `src/content/musings/`；schema 在 `src/content.config.ts`。
 - **依赖与构建**：`package.json` 的 `overrides.vite` 必须保留 `"^7"`（Astro 6 需要 Vite 7），`@astrojs/react` 固定 5.x（6.x 要求 Vite 8）；升级 Astro 时三者一起升。
-- **代码检查**：`npm run lint` 是唯一的检查入口（Oxlint 代码与类型感知检查、目录分层插件、Tailwind 类名检查、Oxfmt 格式、中文排版、JSON 排序与查重）；全量检查与单文件检查是同一个命令，改完代码只跑其中一半不算完成。规则取舍见 `oxlint.config.mjs` 与 README「工具链」一节，不要另起一套 ESLint/Prettier。
+- **代码检查**：`npm run lint` 是唯一的检查入口（Oxlint 代码与类型感知检查、目录分层插件、Tailwind 类名检查、Oxfmt 格式、中文排版、JSON 排序与查重）；全量检查与单文件检查是同一个命令，改完代码只跑其中一半不算完成。规则取舍见 `oxlint.config.mjs` 与 README「工具链」一节，不要另起一套 ESLint/Prettier。跑过 `npm run lint:fix` 后必须再跑 `npm run build`：Oxlint 的自动修复可能删掉必要的类型断言，类型是否还成立只有构建说了算。
 - **验证**：UI 改动跑 `npm run check`、`npm run lint`、`npm test` 与 `npm run build`，并在桌面宽屏与 390px 宽、日夜两套主题下各走一遍关键页面（首页、列表、文章详情、搜索）。改动令牌、基础原语或设计系统时，同时检查 `/design`。改动路由或正文渲染时运行 `npm run verify:build`：它对照仓库根目录的 `urls.txt` 黄金清单确认历史地址没有丢失，并确认文章正文仍是服务端渲染。记录未完成的检查与待验证假设。
 
 设计取舍按 [DESIGN.md 的「设计判断标准」](DESIGN.md#九设计判断标准) 评估：清晰、舒适、一致、有我自己的声音。

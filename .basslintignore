@@ -4,5 +4,8 @@
 # 第三方 skill 资源（shadcn skill 的示例与评测数据），由上游维护，不在本仓库改写。
 .agents/
 
+# 并行工作树：独立检出的工作副本，不参与本仓库的检查与修复。
+.worktrees/
+
 # tsconfig.json 是 JSONC（带注释），不是普通 JSON；JSON 检查器会拒绝注释。
 tsconfig.json
