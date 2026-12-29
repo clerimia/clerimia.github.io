@@ -1,6 +1,7 @@
-import type { Root as MarkdownRoot } from 'mdast'
 import type { Root as HtmlRoot } from 'hast'
+import type { Root as MarkdownRoot } from 'mdast'
 import type { Plugin } from 'unified'
+
 import { toString } from 'mdast-util-to-string'
 import { visit } from 'unist-util-visit'
 
@@ -38,7 +39,8 @@ export const rehypeExternalLinks: Plugin<[], HtmlRoot> = () => (tree) => {
     node.properties.rel = ['nofollow', 'noopener', 'noreferrer']
     node.properties.target = '_blank'
     node.children.push({
-      type: 'element', tagName: 'span',
+      type: 'element',
+      tagName: 'span',
       properties: { style: 'user-select:none' },
       children: [{ type: 'text', value: ' ↗' }]
     })

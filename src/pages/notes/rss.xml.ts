@@ -1,8 +1,11 @@
 import type { AstroGlobal, ImageMetadata } from 'astro'
 import { getImage } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+
 import rss from '@astrojs/rss'
+
 import type { Root } from 'mdast'
+
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
@@ -10,6 +13,7 @@ import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
 
 import { getBlogCollection, sortMDByDate } from '@/lib/content'
+
 import config from '@/site-config'
 
 // Get dynamic import of images as a map collection
@@ -54,7 +58,7 @@ const renderContent = async (post: CollectionEntry<'notes'>, site: URL) => {
 }
 
 const GET = async (context: AstroGlobal) => {
-  const allPostsByDate = sortMDByDate(await getBlogCollection('notes')) as CollectionEntry<'notes'>[]
+  const allPostsByDate = sortMDByDate<CollectionEntry<'notes'>>(await getBlogCollection('notes'))
   const siteUrl = context.site ?? new URL(import.meta.env.SITE)
 
   return rss({

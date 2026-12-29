@@ -223,7 +223,10 @@ function leafMarkup({ rotation, x, y, size, petiole, outline, delay, variant, al
   const leafClass = outline
     ? "class='home-vine__leaf home-vine__leaf--outline'"
     : "class='home-vine__leaf'"
-  const veins = size >= 0.8 ? `<path class='home-vine__vein home-vine__vein--side' d='${sideVeins(L, W)}'/>` : ''
+  const veins =
+    size >= 0.8
+      ? `<path class='home-vine__vein home-vine__vein--side' d='${sideVeins(L, W)}'/>`
+      : ''
   return [
     `<g transform='translate(${n2(x)} ${n2(y)}) rotate(${n2(rotation)})'>`,
     `<g class='home-vine__sprout' style='${style}'>`,
@@ -325,4 +328,11 @@ const file = `---
 fs.writeFileSync(OUT, file)
 console.log('wrote', path.relative(root, OUT), file.length, 'bytes')
 console.log('ringN', ringN, 'grow', GROW_DELAY, GROW_DURATION, 'fall', FALL_DELAY.toFixed(2))
-console.log('head', headP.x.toFixed(2), headP.y.toFixed(2), 'tail', tailP.x.toFixed(2), tailP.y.toFixed(2))
+console.log(
+  'head',
+  headP.x.toFixed(2),
+  headP.y.toFixed(2),
+  'tail',
+  tailP.x.toFixed(2),
+  tailP.y.toFixed(2)
+)

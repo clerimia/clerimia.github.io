@@ -21,7 +21,8 @@ const routes = (await readFile('urls.txt', 'utf8')).split(/\r?\n/).filter(Boolea
 const missing = []
 for (const route of routes) {
   const relative = decodeURIComponent(route).replace(/^\//, '')
-  const candidates = relative === '' ? ['index.html'] : [relative, `${relative}/index.html`, `${relative}.html`]
+  const candidates =
+    relative === '' ? ['index.html'] : [relative, `${relative}/index.html`, `${relative}.html`]
   let found = false
   for (const candidate of candidates) {
     if (await exists(candidate)) {
@@ -38,7 +39,9 @@ const index = JSON.parse(await readFile(path.join(root, 'api/knowledge/index.jso
 for (const entry of index.entries) {
   const pathname = decodeURIComponent(entry.url).replace(/^\/|\/$/g, '')
   const html = await readFile(path.join(root, pathname, 'index.html'), 'utf8')
-  if (!html.includes('id="main-content"')) throw new Error(`${pathname}: missing prerendered content shell`)
-  if (/client="only"/.test(html)) throw new Error(`${pathname}: article body must not render client-only`)
+  if (!html.includes('id="main-content"'))
+    throw new Error(`${pathname}: missing prerendered content shell`)
+  if (html.includes('client="only"'))
+    throw new Error(`${pathname}: article body must not render client-only`)
 }
 console.log(`[render] ${index.entries.length} articles are prerendered`)

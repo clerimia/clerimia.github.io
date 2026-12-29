@@ -1,13 +1,15 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
-import sitemap from '@astrojs/sitemap'
 import react from '@astrojs/react'
+import sitemap from '@astrojs/sitemap'
+
 import tailwindcss from '@tailwindcss/vite'
-import { remarkContent, rehypeExternalLinks } from './src/plugins/content'
 import { defineConfig, svgoOptimizer } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
+import { loadEnv } from 'vite'
 
+import { remarkContent, rehypeExternalLinks } from './src/plugins/content'
 // Local integrations
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
 // Shiki
@@ -23,7 +25,6 @@ import {
   transformerNotationHighlight,
   transformerRemoveNotationEscape
 } from './src/plugins/shiki-official/transformers.ts'
-import { loadEnv } from 'vite'
 
 // SITE_URL is the one deploy-time secret-ish input; everything else derives from it.
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'SITE_')
@@ -118,7 +119,11 @@ export default defineConfig({
 
   // [Integrations]
   // The design-system reference is noindex and stays out of the sitemap.
-  integrations: [mdx({ optimize: true }), sitemap({ filter: (page) => !page.endsWith('/design') }), react()],
+  integrations: [
+    mdx({ optimize: true }),
+    sitemap({ filter: (page) => !page.endsWith('/design') }),
+    react()
+  ],
   vite: { plugins: [tailwindcss()] },
 
   // [Experimental]

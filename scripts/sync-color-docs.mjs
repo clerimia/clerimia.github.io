@@ -4,7 +4,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 const css = await readFile(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
 const sections = [...css.matchAll(/(?:^|\n)(:root, \.token-theme|\.dark)\s*\{([^}]*)\}/g)]
 if (sections.length !== 2) throw new Error('Expected light and dark token blocks')
-const declarations = (text) => Object.fromEntries([...text.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, key, value]) => [key, value.trim()]))
+const declarations = (text) =>
+  Object.fromEntries(
+    [...text.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, key, value]) => [key, value.trim()])
+  )
 const appRoot = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1]
 if (!appRoot) throw new Error('Expected shared :root scales in tokens.css')
 // Semantic tokens reference primitives defined in the shared :root block.
@@ -81,7 +84,16 @@ const extensionColors = [
   ['term-chrome-edge', '--term-chrome-edge'],
   ['term-foreground', '--term-foreground']
 ]
-const typography = ['display', 'page-title', 'section', 'item-title', 'lead', 'reading', 'ui', 'meta']
+const typography = [
+  'display',
+  'page-title',
+  'section',
+  'item-title',
+  'lead',
+  'reading',
+  'ui',
+  'meta'
+]
 
 const rounded = [
   ['base', '--radius'],
@@ -165,7 +177,9 @@ function resolve(name, values, visited = []) {
   if (visited.includes(name)) throw new Error(`Circular token: ${[...visited, name].join(' → ')}`)
   const value = values[name]
   if (!value) throw new Error(`Missing token: ${name}`)
-  return value.replace(/var\((--[\w-]+)\)/g, (_, child) => resolve(child, values, [...visited, name]))
+  return value.replace(/var\((--[\w-]+)\)/g, (_, child) =>
+    resolve(child, values, [...visited, name])
+  )
 }
 
 function hex(name, values) {
@@ -175,7 +189,7 @@ function hex(name, values) {
   const match = value.match(/^hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*\)$/)
   if (!match) throw new Error(`Expected HSL color for ${name}: ${value}`)
   const [h, s, l] = match.slice(1).map(Number)
-  const a = s / 100 * Math.min(l / 100, 1 - l / 100)
+  const a = (s / 100) * Math.min(l / 100, 1 - l / 100)
   const channel = (n) => {
     const k = (n + h / 30) % 12
     return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
@@ -184,28 +198,47 @@ function hex(name, values) {
 }
 
 const rows = [
-  ['background', '页面画布'], ['foreground', '正文与标题'],
-  ['card', '面板与浮层表面'], ['card-foreground', '面板与浮层上的正文'],
-  ['popover', '浮层表面'], ['popover-foreground', '浮层上的正文'],
-  ['primary', '主要行动与链接'], ['primary-foreground', '实心行动底上的文字'],
-  ['primary-hover', '已着行动色的悬停状态'], ['primary-active', '已着行动色的按下状态'],
-  ['secondary', '次级实心表面与中性标签'], ['secondary-foreground', '中性局部表面上的正文'],
-  ['muted', '弱化内容表面'], ['muted-foreground', '弱化内容表面上的辅助文字'],
-  ['accent', '交互悬停与选中表面（ghost / 菜单 / 行）'], ['accent-foreground', '行动弱表面上的正文'],
-  ['destructive', '破坏性操作背景（错误角色别名）'], ['destructive-foreground', '破坏性操作文字'],
-  ['border', '轻量结构分隔与卡片边界'], ['input', '输入控件边框'], ['ring', '键盘焦点'],
+  ['background', '页面画布'],
+  ['foreground', '正文与标题'],
+  ['card', '面板与浮层表面'],
+  ['card-foreground', '面板与浮层上的正文'],
+  ['popover', '浮层表面'],
+  ['popover-foreground', '浮层上的正文'],
+  ['primary', '主要行动与链接'],
+  ['primary-foreground', '实心行动底上的文字'],
+  ['primary-hover', '已着行动色的悬停状态'],
+  ['primary-active', '已着行动色的按下状态'],
+  ['secondary', '次级实心表面与中性标签'],
+  ['secondary-foreground', '中性局部表面上的正文'],
+  ['muted', '弱化内容表面'],
+  ['muted-foreground', '弱化内容表面上的辅助文字'],
+  ['accent', '交互悬停与选中表面（ghost / 菜单 / 行）'],
+  ['accent-foreground', '行动弱表面上的正文'],
+  ['destructive', '破坏性操作背景（错误角色别名）'],
+  ['destructive-foreground', '破坏性操作文字'],
+  ['border', '轻量结构分隔与卡片边界'],
+  ['input', '输入控件边框'],
+  ['ring', '键盘焦点'],
   ...[1, 2, 3, 4, 5].map((n) => [`chart-${n}`, `无序分类数据系列 ${n}`]),
-  ['sidebar', '侧栏表面'], ['sidebar-foreground', '侧栏正文'],
-  ['sidebar-primary', '侧栏主要行动'], ['sidebar-primary-foreground', '侧栏主要行动文字'],
-  ['sidebar-accent', '侧栏选中表面'], ['sidebar-accent-foreground', '侧栏选中文字'],
-  ['sidebar-border', '侧栏边线'], ['sidebar-ring', '侧栏焦点'],
+  ['sidebar', '侧栏表面'],
+  ['sidebar-foreground', '侧栏正文'],
+  ['sidebar-primary', '侧栏主要行动'],
+  ['sidebar-primary-foreground', '侧栏主要行动文字'],
+  ['sidebar-accent', '侧栏选中表面'],
+  ['sidebar-accent-foreground', '侧栏选中文字'],
+  ['sidebar-border', '侧栏边线'],
+  ['sidebar-ring', '侧栏焦点'],
   ['brand', '跨主题绿色身份'],
   ...Object.entries(statuses).flatMap(([status, label]) => [
     [`status-${status}`, `${label}状态文字与图标`],
     [`status-${status}-surface`, `${label}状态弱表面`]
   ]),
-  ['term-canvas', '终端画布'], ['term-edge', '终端边线'], ['term-muted', '终端辅助文字'],
-  ['term-chrome', '终端标题栏'], ['term-chrome-edge', '终端标题栏边线'], ['term-foreground', '终端标题栏文字']
+  ['term-canvas', '终端画布'],
+  ['term-edge', '终端边线'],
+  ['term-muted', '终端辅助文字'],
+  ['term-chrome', '终端标题栏'],
+  ['term-chrome-edge', '终端标题栏边线'],
+  ['term-foreground', '终端标题栏文字']
 ]
 const paletteFamilies = ['neutral', 'green', 'wine', 'blue', 'amber', 'red', 'violet', 'rose']
 const paletteRows = paletteFamilies.flatMap((family) =>
@@ -222,12 +255,27 @@ const markdownPalette = [
   '| --- | --- | --- |',
   ...paletteRows.map(([family, name, value]) => `| ${family} | \`${name}\` | \`${value}\` |`)
 ].join('\n')
-const markdownTable = (items) => [
-  '| 语义令牌 | 日间 | 夜间 | 用途 |',
-  '| --- | --- | --- | --- |',
-  ...items.map(([name, description]) => `| \`--${name}\` | \`${hex(`--${name}`, root)}\` | \`${hex(`--${name}`, dark)}\` | ${description} |`)
-].join('\n')
-const overview = rows.filter(([name]) => ['background', 'foreground', 'card', 'muted-foreground', 'brand', 'primary', 'primary-foreground', 'ring'].includes(name))
+const markdownTable = (items) =>
+  [
+    '| 语义令牌 | 日间 | 夜间 | 用途 |',
+    '| --- | --- | --- | --- |',
+    ...items.map(
+      ([name, description]) =>
+        `| \`--${name}\` | \`${hex(`--${name}`, root)}\` | \`${hex(`--${name}`, dark)}\` | ${description} |`
+    )
+  ].join('\n')
+const overview = rows.filter(([name]) =>
+  [
+    'background',
+    'foreground',
+    'card',
+    'muted-foreground',
+    'brand',
+    'primary',
+    'primary-foreground',
+    'ring'
+  ].includes(name)
+)
 const marker = (content) => `<!-- color-tokens:start -->\n${content}\n<!-- color-tokens:end -->`
 const designContent = `## 2. 色彩与信息职责
 
@@ -284,7 +332,8 @@ async function update(path, content, { frontmatter } = {}) {
     next = `${frontmatter}\n\n${next.replace(/^---\n[\s\S]*?\n---\n\n?/, '')}`
   }
   if (process.argv.includes('--check')) {
-    if (next !== source) throw new Error(`${path} is out of date; run node scripts/sync-color-docs.mjs`)
+    if (next !== source)
+      throw new Error(`${path} is out of date; run node scripts/sync-color-docs.mjs`)
   } else if (next !== source) {
     await writeFile(url, next.replace(/\n/g, eol))
   }

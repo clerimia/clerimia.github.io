@@ -6,7 +6,10 @@ export { cn } from '@/lib/utils'
 
 const dateFormat = new Intl.DateTimeFormat(config.locale.dateLocale, config.locale.dateOptions)
 
-export function getFormattedDate(date: string | number | Date, options?: Intl.DateTimeFormatOptions) {
+export function getFormattedDate(
+  date: string | number | Date,
+  options?: Intl.DateTimeFormatOptions
+) {
   if (options) {
     return new Date(date).toLocaleDateString(config.locale.dateLocale, {
       ...config.locale.dateOptions,

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+
 import { getKnowledgeEntries } from '@/lib/knowledge'
 
 import config from '@/site-config'

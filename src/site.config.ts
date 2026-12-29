@@ -14,7 +14,11 @@ export const theme = {
     lang: 'zh-CN',
     attrs: 'zh_CN',
     dateLocale: 'zh-CN',
-    dateOptions: { day: 'numeric', month: 'short', year: 'numeric' } satisfies Intl.DateTimeFormatOptions
+    dateOptions: {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    } satisfies Intl.DateTimeFormatOptions
   },
   titleDelimiter: '•',
   header: {
