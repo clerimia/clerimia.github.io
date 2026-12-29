@@ -1,49 +1,49 @@
 {
   "friends": [
     {
-      "id_name": "cf-links",
       "desc": "Common links included in circle friends",
+      "id_name": "cf-links",
       "link_list": [
         {
-          "name": "Joye Blog",
+          "avatar": "https://joyehuang.me/favicon/favicon.ico",
           "intro": "Stay hungry, stay foolish",
           "link": "https://joyehuang.me/",
-          "avatar": "https://joyehuang.me/favicon/favicon.ico"
+          "name": "Joye Blog"
         },
         {
-          "name": "Zaixi Personal Blog",
+          "avatar": "https://lizaixi01.github.io/assets/avatar.webp",
           "intro": "AI Agent & Full-Stack Developer",
           "link": "https://lizaixi01.github.io/",
-          "avatar": "https://lizaixi01.github.io/assets/avatar.webp"
+          "name": "Zaixi Personal Blog"
         },
         {
-          "name": "Evan 的 Agent 手记",
+          "avatar": "https://evan-huang-blog.pages.dev/images/avatar.png",
           "intro": "记录 Agent 的源码阅读、工程实践与项目构建。写给正在学习、动手做项目的你。",
           "link": "https://evan-huang-blog.pages.dev/",
-          "avatar": "https://evan-huang-blog.pages.dev/images/avatar.png"
+          "name": "Evan 的 Agent 手记"
         }
       ]
     },
     {
-      "id_name": "inactive-links",
       "desc": "Inactive or rule-breaking friends",
+      "id_name": "inactive-links",
       "link_list": []
     },
     {
-      "id_name": "special-links",
       "desc": "Other special links",
+      "id_name": "special-links",
       "link_list": [
         {
-          "name": "Astro",
+          "avatar": "https://avatars.githubusercontent.com/u/44914786?s=200&v=4",
           "intro": "The web framework for content-driven websites",
           "link": "https://astro.build/",
-          "avatar": "https://avatars.githubusercontent.com/u/44914786?s=200&v=4"
+          "name": "Astro"
         },
         {
-          "name": "Astro Theme Pure",
+          "avatar": "https://avatars.githubusercontent.com/u/37377181?s=200&v=4",
           "intro": "本站使用的主题",
           "link": "https://github.com/cworld1/astro-theme-pure",
-          "avatar": "https://avatars.githubusercontent.com/u/37377181?s=200&v=4"
+          "name": "Astro Theme Pure"
         }
       ]
     }

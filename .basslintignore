@@ -1,0 +1,8 @@
+# basslint 忽略清单（仅列出确实不该被检查的文件）。
+# 规则与理由见仓库 README「工具链」一节。
+
+# 第三方 skill 资源（shadcn skill 的示例与评测数据），由上游维护，不在本仓库改写。
+.agents/
+
+# tsconfig.json 是 JSONC（带注释），不是普通 JSON；JSON 检查器会拒绝注释。
+tsconfig.json
