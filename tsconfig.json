@@ -35,6 +35,10 @@
     "./dist",
     "./public/scripts/*",
     "./test/*",
+    // 工具链配置不是站点代码，类型由各自的工具自己校验
+    "./oxlint.config.mjs",
+    "./oxfmt.config.mjs",
+    "./tailwind.lint.mjs",
     // 主题的源码目录，仅作参考；站点实际使用 npm 上的 astro-pure 包
     "./packages"
   ]
