@@ -38,7 +38,7 @@ export default function SiteSearch({
 
   useEffect(() => {
     // The Pagefind index only exists in a production build.
-    if (dev) return
+    if (dev) return () => {}
     let disposed = false
     let search: { destroy: () => void } | undefined
     setError(false)

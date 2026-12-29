@@ -1,5 +1,6 @@
-import { h } from 'hastscript'
 import type { ShikiTransformer } from 'shiki'
+
+import { h } from 'hastscript'
 
 function parseMetaString(str = '') {
   return Object.fromEntries(
@@ -129,7 +130,7 @@ export const addCollapse = (displayLineCount?: number): ShikiTransformer => {
       if (this.lines.length <= line) return
       node.properties = {
         ...node.properties,
-        class: `${(node.properties?.class as string) || ''} collapsed`
+        class: `${String(node.properties?.class || '')} collapsed`
       }
       const collapse = h(
         'button',

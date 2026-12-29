@@ -2,7 +2,9 @@ import { getCollection } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 
 export type KnowledgeEntry =
-  CollectionEntry<'blog'> | CollectionEntry<'notes'> | CollectionEntry<'musings'>
+  | CollectionEntry<'blog'>
+  | CollectionEntry<'notes'>
+  | CollectionEntry<'musings'>
 
 export function knowledgeUrl(entry: KnowledgeEntry): string {
   if (entry.collection === 'blog') {

@@ -1,10 +1,11 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
+
 import { getBlogCollection, sortMDByDate } from '@/lib/content'
 
 export type PostSection = 'blog' | 'essays'
 
 export async function getPosts(section?: PostSection) {
-  const posts = sortMDByDate(await getBlogCollection()) as CollectionEntry<'blog'>[]
+  const posts = sortMDByDate<CollectionEntry<'blog'>>(await getBlogCollection())
   return section ? posts.filter((post) => post.data.section === section) : posts
 }
 
