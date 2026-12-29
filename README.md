@@ -45,6 +45,11 @@ npm test                 # vitest 单测
 
 `npm run lint` 与 `npm run lint -- <路径>` 走的是同一个命令，不会出现「全量过了但单文件没查」的情况。
 
+lint 入口会先跑一次 `astro sync`，生成 `.astro/` 下的类型声明。类型感知规则要用
+`astro:content` 的 `CollectionEntry`，而这些声明不入库；全新检出（CI runner 或本机新克隆）
+里缺了它们，`CollectionEntry` 会退化成 `error` 类型，检查会误报成一片红色。所以检查前先把
+类型生成好，让 CI 与本机跑出同一个结果。
+
 ### 工具链
 
 检查与格式化统一由 [`@bassist/lint`](https://github.com/chengpeiquan/basslint) 一个入口承担，
